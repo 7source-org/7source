@@ -2,6 +2,7 @@
 
 import { LanguagesIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { Flag } from "@/components/flag";
 import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
@@ -25,13 +26,22 @@ export function LocaleSwitcher() {
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-11" aria-label={t("language")} />}>
-                <LanguagesIcon aria-hidden className="size-5" />
+            <DropdownMenuTrigger
+                render={
+                    <Button
+                        variant="ghost"
+                        className="h-11 min-w-11 gap-1.5 px-2"
+                        aria-label={`${t("language")} (${localeNames[locale]})`}
+                    />
+                }>
+                <LanguagesIcon aria-hidden className="size-5 max-[22.4rem]:hidden" />
+                <Flag locale={locale} />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 max-w-(--available-width)">
+            <DropdownMenuContent align="end" className="w-64 max-w-(--available-width)">
                 <DropdownMenuRadioGroup value={locale} onValueChange={switchLanguage}>
                     {locales.map((option) => (
-                        <DropdownMenuRadioItem key={option} value={option} lang={option}>
+                        <DropdownMenuRadioItem key={option} value={option} lang={option} className="gap-2.5 py-2">
+                            <Flag locale={option} />
                             {localeNames[option]}
                         </DropdownMenuRadioItem>
                     ))}
