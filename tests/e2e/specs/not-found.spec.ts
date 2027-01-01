@@ -25,12 +25,12 @@ const watch = (page: Page) =>
 
 test("a wave runs through the 404 without cutting it, and pausing leaves the whole number", async ({ page, browser }) => {
     const calm = await browser.newPage({ reducedMotion: "reduce", viewport: page.viewportSize() });
-    await calm.goto(new URL("/unknown-page", test.info().project.use.baseURL).href);
+    await calm.goto(new URL("/pt/unknown-page", test.info().project.use.baseURL).href);
     await expect(play(calm)).toBeVisible();
     const whole = await picture(calm);
     await calm.close();
 
-    await page.goto("/unknown-page");
+    await page.goto("/pt/unknown-page");
     await expect.poll(() => picture(page)).not.toBe(whole);
     const moving = await watch(page);
     expect(moving.pictures).toBeGreaterThan(5);
@@ -43,7 +43,7 @@ test("a wave runs through the 404 without cutting it, and pausing leaves the who
 
 test("reduced motion starts with the 404 still, and the button plays the wave", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/unknown-page");
+    await page.goto("/pt/unknown-page");
     await expect(play(page)).toBeVisible();
     expect(await watch(page)).toEqual({ pictures: 1, cut: false });
     await play(page).press("Enter");

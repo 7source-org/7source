@@ -16,11 +16,11 @@ async function expectAccessiblePage(page: Page, path: string, key: string) {
     }
 }
 
-const pages = [...routes, ["NotFound", ["/unknown-page", "/en/unknown-page", "/es/unknown-page"]]] as const;
+const pages = [...routes, ["NotFound", ["/pt/unknown-page", "/en/unknown-page", "/es/unknown-page"]]] as const;
 
 for (const [key, paths] of pages) {
     for (const [index, [, locale, messages]] of languages.entries()) {
-        const path = paths[index] || "/";
+        const path = paths[index];
 
         test(`${path} meets WCAG 2.2 AA in light and dark`, async ({ page }) => {
             await expectAccessiblePage(page, path, key);
@@ -68,7 +68,7 @@ for (const width of [320, 390]) {
     test(`language options fit and work at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 844 });
         await page.emulateMedia({ reducedMotion: "reduce" });
-        await page.goto("/");
+        await page.goto("/pt");
         if (width === 390) {
             await page.evaluate(() => {
                 document.documentElement.style.fontSize = "200%";

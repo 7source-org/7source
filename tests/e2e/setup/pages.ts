@@ -11,7 +11,7 @@ export const languages = [
 
 /** Message namespace, address in each language and structured data types of every published page. */
 export const routes = [
-    ["Home", ["", "/en", "/es"], ["Organization", "WebSite"]],
-    ["About", ["/sobre", "/en/about", "/es/acerca-de"], ["AboutPage"]],
-    ["Privacy", ["/privacidade", "/en/privacy", "/es/privacidad"], ["WebPage"]],
+    ["Home", ["/pt", "/en", "/es"], ["Organization", "WebSite"]],
+    ["About", ["/pt/sobre", "/en/about", "/es/acerca-de"], ["AboutPage"]],
+    ["Privacy", ["/pt/privacidade", "/en/privacy", "/es/privacidad"], ["WebPage"]],
 ] as const;

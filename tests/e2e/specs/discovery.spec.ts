@@ -48,7 +48,7 @@ test("crawlers can reach the sitemap, every translation and the shared image", a
 function alternateLinks(paths: readonly string[]) {
     return [
         ...languages.map(([code], index) => [code, origin + paths[index], "alternate"]),
-        ["x-default", origin + paths[0], "alternate"],
+        ["x-default", origin + paths[1], "alternate"],
     ].sort();
 }
 
@@ -58,7 +58,7 @@ for (const [key, paths, types] of routes) {
         const canonical = origin + path;
 
         test(`search and sharing for ${canonical}`, async ({ page, baseURL }) => {
-            const response = await page.goto(path || "/", { waitUntil: "domcontentloaded" });
+            const response = await page.goto(path, { waitUntil: "domcontentloaded" });
             expect(response?.status()).toBe(200);
             expect(response?.request().redirectedFrom()).toBeNull();
             const headers = response!.headers();

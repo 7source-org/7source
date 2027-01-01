@@ -28,14 +28,17 @@ const securityHeaders = [
 
 // Addresses that left the site. They apply before language routing, so each one keeps the visitor's language.
 const redirects = [
+    // Portuguese had no prefix at first
+    { source: "/sobre", destination: "/pt/sobre", permanent: true },
+    { source: "/privacidade", destination: "/pt/privacidade", permanent: true },
     { source: "/materiais/advenia", destination: "https://advenia.7source.org/pt", permanent: true },
     { source: "/en/materials/advenia", destination: "https://advenia.7source.org/en", permanent: true },
     { source: "/es/materiales/advenia", destination: "https://advenia.7source.org/es", permanent: true },
     // Temporary, because browsers keep a permanent redirect
-    { source: "/materiais", destination: "/", permanent: false },
+    { source: "/materiais", destination: "/pt", permanent: false },
     { source: "/en/materials", destination: "/en", permanent: false },
     { source: "/es/materiales", destination: "/es", permanent: false },
-    { source: "/como-contribuir", destination: "/sobre#contact", permanent: true },
+    { source: "/como-contribuir", destination: "/pt/sobre#contact", permanent: true },
     { source: "/en/contribute", destination: "/en/about#contact", permanent: true },
     { source: "/es/como-contribuir", destination: "/es/acerca-de#contact", permanent: true },
 ];

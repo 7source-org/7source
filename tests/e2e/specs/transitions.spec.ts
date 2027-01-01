@@ -23,10 +23,10 @@ async function observeTransitions(page: Page) {
 const openAbout = (page: Page) => page.getByRole("banner").getByRole("link", { name: "Sobre" }).press("Enter");
 
 test("a page fades into the next one, which opens at its top", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/pt");
     const events = await observeTransitions(page);
     await openAbout(page);
-    await expect(page).toHaveURL("/sobre");
+    await expect(page).toHaveURL("/pt/sobre");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Da igreja, para a igreja");
     expect(await events()).toEqual({ "::view-transition-old(page)": "0.12s", "::view-transition-new(page)": "0.2s" });
     expect(await page.evaluate(() => scrollY)).toBe(0);
@@ -39,7 +39,7 @@ for (const mode of ["reduced motion", "paused animations", "no browser support"]
             await page.addInitScript(() => {
                 Reflect.deleteProperty(Document.prototype, "startViewTransition");
             });
-        await page.goto("/");
+        await page.goto("/pt");
         if (mode === "paused animations") await page.getByRole("button", { name: "Pausar animações" }).click();
         const events = await observeTransitions(page);
         await openAbout(page);
@@ -49,7 +49,7 @@ for (const mode of ["reduced motion", "paused animations", "no browser support"]
 }
 
 test("the theme and the phone menu leave page content in place", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/pt");
     const events = await observeTransitions(page);
     const toggle = page.getByRole("button", { name: /Alternar entre tema/ });
     await toggle.click();

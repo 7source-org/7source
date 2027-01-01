@@ -1,11 +1,11 @@
 import { expect, test } from "../setup/test";
-import { languages } from "../setup/pages";
+import { languages, routes } from "../setup/pages";
 
-for (const [path, locale, { PuzzleShaper }] of languages) {
+for (const [index, [, locale, { PuzzleShaper }]] of languages.entries()) {
     const { magazine } = PuzzleShaper;
 
     test(`the keyboard opens each page of the magazine in ${locale}`, async ({ page }) => {
-        await page.goto(path || "/");
+        await page.goto(routes[0][1][index]);
         const buttons = page.getByRole("group", { name: magazine.pages });
         for (const { button, alt } of [magazine.wordSearch, magazine.cover, magazine.crossword]) {
             await buttons.getByRole("button", { name: button }).press("Enter");
@@ -19,7 +19,7 @@ for (const [path, locale, { PuzzleShaper }] of languages) {
 }
 
 test("the magazine turns its pages by itself until a page is chosen", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/pt");
     const buttons = page.getByRole("group", { name: "Páginas da revista" });
     const open = buttons.getByRole("button", { pressed: true });
     await buttons.scrollIntoViewIfNeeded();

@@ -15,7 +15,7 @@ async function expectBelowHeader(page: Page, heading: Locator) {
 }
 
 for (const [index, [, locale, { Header, Footer, Advenia, Contact }]] of languages.entries()) {
-    const home = ["/", "/en", "/es"][index];
+    const home = ["/pt", "/en", "/es"][index];
     const about = abouts[index];
 
     for (const width of [1280, 390]) {
@@ -71,13 +71,13 @@ for (const [index, [, locale, { Header, Footer, Advenia, Contact }]] of language
 }
 
 test("the menu and the footer announce About as the current page", async ({ page }) => {
-    await page.goto("/sobre");
+    await page.goto("/pt/sobre");
     for (const region of [page.getByRole("banner"), page.getByRole("contentinfo")])
         await expect(region.getByRole("link", { name: "Sobre", exact: true })).toHaveAttribute("aria-current", "page");
 });
 
 test("the skip link takes the first Tab and moves focus below the header", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/pt");
     await page.keyboard.press("Tab");
     const skip = page.getByRole("link", { name: "Ir para o conteúdo" });
     await expect(skip).toBeFocused();
@@ -91,7 +91,7 @@ test("the skip link takes the first Tab and moves focus below the header", async
 
 test("the device controls the theme until a keyboard choice survives reload and navigation", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
-    await page.goto("/");
+    await page.goto("/pt");
     const theme = page.getByRole("button", { name: /Alternar entre tema/ });
     await expect(theme).toHaveAttribute("aria-pressed", "false");
     await page.emulateMedia({ colorScheme: "dark" });
@@ -100,10 +100,10 @@ test("the device controls the theme until a keyboard choice survives reload and 
     await expect(theme).toHaveAttribute("aria-pressed", "false");
     await page.reload();
     await expect(theme).toHaveAttribute("aria-pressed", "false");
-    await page.goto("/missing");
+    await page.goto("/pt/missing");
     await expect(theme).toHaveAttribute("aria-pressed", "false");
     await page.getByRole("banner").getByRole("link", { name: "7Source, página inicial" }).click();
-    await expect(page).toHaveURL("/");
+    await expect(page).toHaveURL("/pt");
     await page.getByRole("button", { name: "Alterar idioma" }).click();
     await page.getByRole("menuitemradio", { name: "English" }).click();
     await expect(page).toHaveURL("/en");
@@ -113,7 +113,7 @@ test("the device controls the theme until a keyboard choice survives reload and 
 
 test("the phone menu closes by Escape and by its own button, which keeps the focus", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/sobre");
+    await page.goto("/pt/sobre");
     const button = page.getByRole("banner").getByRole("button", { name: /menu/i });
     const menu = page.getByRole("dialog", { name: "Menu" });
     await expect(button).toHaveAccessibleName("Menu");

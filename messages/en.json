@@ -216,7 +216,7 @@
         },
         "storage": {
             "title": "What stays in your browser",
-            "body": "Your choice about measurement, and the light or dark theme if you change it. They stay until you change them or clear the site's data. The language comes from the page's address."
+            "body": "Your choice about measurement, and the light or dark theme and the language if you change them. They stay until you change them or clear the site's data. The language is kept in a cookie for up to one year, only to open the site in it."
         },
         "rights": {
             "title": "Your rights",
