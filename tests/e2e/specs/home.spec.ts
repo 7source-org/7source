@@ -23,12 +23,12 @@ const pictures = (page: Page) =>
 
 test("the seed grows into a tree until the visitor pauses it, and the choice is not kept", async ({ page, browser }) => {
     const calm = await browser.newPage({ reducedMotion: "reduce", viewport: page.viewportSize() });
-    await calm.goto(new URL("/", test.info().project.use.baseURL).href);
+    await calm.goto(new URL("/pt", test.info().project.use.baseURL).href);
     await expect(play(calm)).toBeVisible();
     const finished = await picture(calm);
     await calm.close();
 
-    await page.goto("/");
+    await page.goto("/pt");
     await expect.poll(() => picture(page)).not.toBe(finished);
     await pause(page).click();
     await expect.poll(() => picture(page)).toBe(finished);
@@ -43,7 +43,7 @@ test("the seed grows into a tree until the visitor pauses it, and the choice is 
 
 test("reduced motion shows the finished tree, and the button still plays it", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await page.goto("/pt");
     await expect(play(page)).toBeVisible();
     expect(await pictures(page)).toBe(1);
     await play(page).click();
@@ -51,7 +51,7 @@ test("reduced motion shows the finished tree, and the button still plays it", as
 });
 
 test("the drawing stops off screen", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/pt");
     await expect.poll(() => pictures(page)).toBeGreaterThan(1);
     await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
     await expect(tree(page)).not.toBeInViewport();
@@ -62,7 +62,7 @@ test("the drawing stops off screen", async ({ page }) => {
 
 test("the drawing follows the theme and the width of the screen", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
-    await page.goto("/");
+    await page.goto("/pt");
     await expect(play(page)).toBeVisible();
     const light = await picture(page);
     await page.emulateMedia({ colorScheme: "dark" });
@@ -74,7 +74,7 @@ test("the drawing follows the theme and the width of the screen", async ({ page 
 });
 
 test("the opening moves nothing while it loads", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/pt");
     await expect.poll(() => pictures(page)).toBeGreaterThan(1);
     const shift = await page.evaluate(
         () =>
@@ -92,7 +92,7 @@ test.describe("without JavaScript", () => {
     test.use({ javaScriptEnabled: false });
 
     test("the opening keeps its texts, its links and the space of the drawing", async ({ page }) => {
-        await page.goto("/");
+        await page.goto("/pt");
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         await expect(page.getByRole("main").getByRole("link", { name: "Conheça o Advenia" })).toBeVisible();
         await expect(pause(page)).toBeHidden();
@@ -102,7 +102,7 @@ test.describe("without JavaScript", () => {
     });
 
     test("the schedule is complete", async ({ page }) => {
-        await page.goto("/");
+        await page.goto("/pt");
         const board = page.getByRole("figure", { name: "Exemplo de escala no Advenia" });
         await expect(board).toContainText("5 de 5 confirmados");
         await expect(board).toContainText("Tiago Nunes");
@@ -112,7 +112,7 @@ test.describe("without JavaScript", () => {
 });
 
 const schedules = [
-    ["/", "https://advenia.7source.org/pt"],
+    ["/pt", "https://advenia.7source.org/pt"],
     ["/en", "https://advenia.7source.org/en"],
     ["/es", "https://advenia.7source.org/es"],
 ];
@@ -167,7 +167,7 @@ for (const [index, [address, site]] of schedules.entries()) {
 test("the opening leads to Advenia below the header", async ({ page }) => {
     for (const width of [1280, 390]) {
         await page.setViewportSize({ width, height: 800 });
-        await page.goto("/");
+        await page.goto("/pt");
         await page.getByRole("main").getByRole("link", { name: "Conheça o Advenia" }).click();
         const heading = page.getByRole("heading", { name: "Chega o sábado, e falta alguém no som" });
         await expect(heading).toBeInViewport({ ratio: 1 });
@@ -179,7 +179,7 @@ test("the opening leads to Advenia below the header", async ({ page }) => {
 test("the opening leads to why it is free, and from there to About and the public code", async ({ page }) => {
     for (const width of [1280, 390]) {
         await page.setViewportSize({ width, height: 800 });
-        await page.goto("/");
+        await page.goto("/pt");
         await page.getByRole("link", { name: "Saiba por que é de graça" }).click();
         const heading = page.getByRole("heading", { name: "Por que é de graça?" });
         await expect(heading).toBeInViewport({ ratio: 1 });
@@ -188,7 +188,7 @@ test("the opening leads to why it is free, and from there to About and the publi
     }
     await expect(page.getByRole("link", { name: "Ver no GitHub" })).toHaveAttribute("href", "https://github.com/7source-org");
     await page.getByRole("link", { name: "Saiba mais sobre a 7Source" }).click();
-    await expect(page).toHaveURL("/sobre");
+    await expect(page).toHaveURL("/pt/sobre");
 });
 
 for (const [index, [address]] of schedules.entries()) {
@@ -214,7 +214,7 @@ for (const [index, [address]] of schedules.entries()) {
 test("reduced motion shows the finished schedule", async ({ page }) => {
     await page.clock.install();
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
+    await page.goto("/pt");
     await expect(play(page)).toBeVisible();
     const board = page.getByRole("figure", { name: "Exemplo de escala no Advenia" });
     await board.scrollIntoViewIfNeeded();

@@ -1,11 +1,11 @@
 import { defineRouting } from "next-intl/routing";
-import { DEFAULT_LOCALE, locales } from "./config";
+import { DEFAULT_LOCALE, locales, prefixes } from "./config";
 
-/** One address per language: `/` in Portuguese, `/en` and `/es`. */
+/** One address per language: `/pt`, `/en` and `/es`. `/` only chooses between them (`src/i18n/entry.ts`). */
 export const routing = defineRouting({
     locales,
     defaultLocale: DEFAULT_LOCALE,
-    localePrefix: { mode: "as-needed", prefixes: { "es-419": "/es" } },
+    localePrefix: { mode: "always", prefixes },
     localeDetection: false,
     localeCookie: false,
     // HTML metadata owns alternates, including the Spanish hreflang "es".

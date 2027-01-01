@@ -2,7 +2,7 @@
 import { expect, test } from "@playwright/test";
 
 test("pages, errors and static files carry the same policy", async ({ request }) => {
-    const home = await request.get("/");
+    const home = await request.get("/pt");
     const policy = home.headers()["content-security-policy"];
     expect(policy).toContain("default-src 'self'");
     if (process.env.E2E_BASE_URL) expect(policy).not.toContain("unsafe-eval");
@@ -13,7 +13,7 @@ test("pages, errors and static files carry the same policy", async ({ request })
 });
 
 test("CSP blocks unrelated scripts, images and connections", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/pt");
     const violations = await page.evaluate(async () => {
         const origin = "https://unrelated.invalid";
         const blocked = new Set<string>();

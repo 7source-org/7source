@@ -47,7 +47,7 @@ for (const blocked of [false, true]) {
                 });
             });
         const probe = await observe(page);
-        await page.goto("/privacidade");
+        await page.goto("/pt/privacidade");
         const toggle = page.getByRole("switch");
         await expect(toggle).toBeChecked();
         const started = deployed ? [...events, "/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"].sort() : [];
@@ -62,15 +62,15 @@ for (const blocked of [false, true]) {
         if (blocked) return;
         if (deployed) {
             await page.getByRole("banner").getByRole("link", { name: "Sobre" }).click();
-            await expect(page).toHaveURL("/sobre");
-            await expect(page.locator('script[src="/_vercel/speed-insights/script.js"]')).toHaveAttribute("data-route", "/sobre", {
+            await expect(page).toHaveURL("/pt/sobre");
+            await expect(page.locator('script[src="/_vercel/speed-insights/script.js"]')).toHaveAttribute("data-route", "/pt/sobre", {
                 timeout: 3000,
             });
             await page.getByRole("contentinfo").getByRole("link", { name: "Privacidade" }).click();
         }
         await toggle.click();
         await page.getByRole("banner").getByRole("link", { name: "Sobre" }).click();
-        await expect(page).toHaveURL("/sobre");
+        await expect(page).toHaveURL("/pt/sobre");
         await page.getByRole("contentinfo").getByRole("link", { name: "Privacidade" }).click();
         await expect(toggle).not.toBeChecked();
         expect(await probe()).toEqual([]);

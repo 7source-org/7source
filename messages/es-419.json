@@ -228,7 +228,7 @@
         },
         "storage": {
             "title": "Lo que queda en tu navegador",
-            "body": "Tu elección sobre la medición y el tema claro u oscuro, si lo cambias. Quedan hasta que los cambies o borres los datos del sitio. El idioma viene de la dirección de la página."
+            "body": "Tu elección sobre la medición, y el tema claro u oscuro y el idioma, si los cambias. Quedan hasta que los cambies o borres los datos del sitio. El idioma queda en una cookie por hasta un año, solo para abrir el sitio en él."
         },
         "rights": {
             "title": "Tus derechos",

@@ -1,21 +1,18 @@
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
-import { DEFAULT_LOCALE, locales, type Locale } from "./config";
+import { INTERNATIONAL_LOCALE, locales, type Locale } from "./config";
 import { getPathname } from "./navigation";
 
 export const siteOrigin = "https://7source.org";
 type PageHref = Parameters<typeof getPathname>[0]["href"];
 
 export function pageAddresses(locale: Locale, href: PageHref) {
-    const address = (language: Locale) => {
-        const path = getPathname({ locale: language, href });
-        return path === "/" ? siteOrigin : siteOrigin + path;
-    };
+    const address = (language: Locale) => siteOrigin + getPathname({ locale: language, href });
     return {
         canonical: address(locale),
         languages: {
             ...Object.fromEntries(locales.map((language) => [language === "es-419" ? "es" : language, address(language)])),
-            "x-default": address(DEFAULT_LOCALE),
+            "x-default": address(INTERNATIONAL_LOCALE),
         },
     };
 }

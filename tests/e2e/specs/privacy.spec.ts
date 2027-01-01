@@ -42,7 +42,7 @@ for (const [index, [, locale, { Privacy }]] of languages.entries()) {
 for (const width of [1280, 390, 320]) {
     test(`the table keeps its columns and rows for screen readers at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 844 });
-        await page.goto("/privacidade");
+        await page.goto("/pt/privacidade");
         await expect(page.getByRole("table", { name: "O que o site recebe" })).toMatchAriaSnapshot(`
             - table "O que o site recebe":
                 - rowgroup:
@@ -71,7 +71,7 @@ test.describe("without JavaScript", () => {
     test.use({ javaScriptEnabled: false });
 
     test("the page states no measurement choice", async ({ page }) => {
-        await page.goto("/privacidade");
+        await page.goto("/pt/privacidade");
         await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
         await expect(page.getByRole("main").getByText(/^(Ativada|Desativada)/)).toHaveCount(0);
     });

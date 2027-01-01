@@ -44,7 +44,7 @@ Check the docs in `node_modules` before using an API "you already know".
 | Next.js 16         | Version docs: `node_modules/next/dist/docs/`. `middleware.ts` is now `src/proxy.ts`.          |
 | Tailwind CSS 4     | No config file: the theme is in `src/app/theme.css` (`@theme`).                               |
 | shadcn `base-nova` | **Base UI**, not Radix: `render` prop instead of `asChild`.                                   |
-| next-intl 4        | URL alone sets language (`/`, `/en`, `/es`): `Link` and `useRouter` from `@/i18n/navigation`. |
+| next-intl 4        | URL sets language (`/pt`, `/en`, `/es`): `Link` and `useRouter` from `@/i18n/navigation`.     |
 | Vitest 5 / Vite 8  | Explicit imports from `vitest`.                                                               |
 
 ## Hosting

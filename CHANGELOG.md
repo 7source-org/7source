@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Changed
+
+- `7source.org` opens in the visitor's language: the one chosen in the menu before, or the browser's. English for visitors of
+  other languages.
+- Portuguese pages have their own addresses under `/pt`. The earlier ones redirect to them.
+- The language button shows a translation symbol instead of the letters of the current language.
+
 ## 0.1.0 - 2027-01-01
 
 First version of the 7Source institutional site.
