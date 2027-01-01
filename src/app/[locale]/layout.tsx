@@ -29,13 +29,13 @@ export function generateStaticParams() {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-    const [locale, { Header: headerMessages }] = await Promise.all([getLocale(), getMessages()]);
+    const [locale, { Header: headerMessages, Motion }] = await Promise.all([getLocale(), getMessages()]);
 
     return (
         // suppressHydrationWarning: next-themes sets the theme class before hydration
         <html lang={locale} className={fontSans.variable} suppressHydrationWarning>
             <body className="flex min-h-dvh flex-col">
-                <NextIntlClientProvider messages={{ Header: headerMessages }}>
+                <NextIntlClientProvider messages={{ Header: headerMessages, Motion }}>
                     <Providers>
                         <Header />
                         <ViewTransition name="page">

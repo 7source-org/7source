@@ -10,7 +10,8 @@ afterEach(() => {
 });
 
 it("toggles from the device theme and back with one button", async () => {
-    vi.stubGlobal("matchMedia", () => ({ matches: true, addListener: vi.fn(), removeListener: vi.fn() }));
+    const listeners = { addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn() };
+    vi.stubGlobal("matchMedia", () => ({ matches: true, ...listeners }));
     const user = userEvent.setup();
     render(
         <Providers>

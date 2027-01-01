@@ -77,13 +77,25 @@ main:focus-visible {
     outline-offset: -2px;
 }
 
+/* The pause button writes the visitor's choice in data-motion, and it wins over the device (components/motion). */
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    :root:not([data-motion="on"]) * {
+        &,
+        &::before,
+        &::after {
+            animation: none !important;
+            transition: none !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+:root[data-motion="off"] * {
+    &,
+    &::before,
+    &::after {
         animation: none !important;
         transition: none !important;
-        scroll-behavior: auto !important;
     }
 }
 
