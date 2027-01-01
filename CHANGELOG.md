@@ -1,8 +1,10 @@
 # Changelog
 
-The first version of the site will be 0.1.0.
-
 ## Unreleased
+
+## 0.1.0 - 2027-01-01
+
+First version of the 7Source institutional site.
 
 ### Added
 
