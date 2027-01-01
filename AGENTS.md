@@ -81,7 +81,8 @@ messages/         the texts of every page, one file per language, one namespace 
 next.config.ts    security headers and redirects of addresses that left the site
 src/fonts/        Manrope, from the brand kit
 public/           logos (brand/), photographs (team/), pages of the example magazine and web manifest icons
-scripts/          e2e against a production build; magazine/ draws the pages of the example magazine again
+scripts/          e2e against a production build; magazine/ draws the pages of the example magazine again,
+                  sharing.mjs the image of shared links
 tests/e2e/        Playwright specs and setup
 ```
 
