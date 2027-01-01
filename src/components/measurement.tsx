@@ -44,30 +44,53 @@ function beforeSend<T>(event: T) {
     return allowed() ? event : null;
 }
 
+/** The visitor's choice, or undefined while the server's HTML, which cannot know it, is on screen. */
+function useMeasurementChoice() {
+    return useSyncExternalStore(subscribe, allowed, () => undefined);
+}
+
 export function Measurement() {
-    const enabled = useSyncExternalStore(subscribe, allowed, () => false);
+    const enabled = useMeasurementChoice();
     const [started, setStarted] = useState(false);
     if (enabled && !started) setStarted(true);
     return started ? <MeasurementTools beforeSend={beforeSend} /> : null;
 }
 
 export function MeasurementSwitch({ label, on, off }: { label: string; on: string; off: string }) {
-    const enabled = useSyncExternalStore(subscribe, allowed, () => false);
+    const enabled = useMeasurementChoice();
+    const known = enabled !== undefined;
     return (
         <button
             type="button"
-            role="switch"
+            role={known ? "switch" : undefined}
             aria-checked={enabled}
             aria-label={label}
+            disabled={!known}
             onClick={() => choose(!enabled)}
-            className="group flex cursor-pointer items-center gap-4 self-start rounded-md text-left hover:text-link focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-            <span aria-hidden="true" className="w-14 shrink-0 rounded-full bg-ink-muted p-1 group-aria-checked:bg-accent-ink">
-                <span className="block size-6 rounded-full bg-surface-base group-aria-checked:translate-x-6" />
+            className="group flex min-h-19 w-full cursor-pointer items-center gap-4.5 rounded-[18px] bg-surface-tint px-5 py-4 text-left">
+            <span aria-hidden="true" className="h-8.5 w-15 shrink-0">
+                {known && (
+                    <span className="block rounded-full bg-border-strong p-1 transition-colors duration-200 group-aria-checked:bg-primary">
+                        <span className="block size-6.5 rounded-full bg-on-primary transition-transform duration-200 group-aria-checked:translate-x-6.5" />
+                    </span>
+                )}
             </span>
             <span>
-                <strong className="block">{label}</strong>
-                <span className="block text-base">{enabled ? on : off}</span>
+                <strong className="block text-[1.1875rem] leading-[1.3]">{label}</strong>
+                <span className="block min-h-lh text-[0.9375rem] leading-[1.8] text-ink-muted">{known && (enabled ? on : off)}</span>
             </span>
         </button>
+    );
+}
+
+/** Says beside a measurement whether the visitor's choice has it on. */
+export function MeasurementLabel({ on, off }: { on: string; off: string }) {
+    const enabled = useMeasurementChoice();
+    return (
+        <span
+            data-on={enabled || undefined}
+            className="mt-2 block min-h-[calc(1lh+10px)] w-fit rounded-full bg-border px-[11px] py-[5px] text-sm leading-[1.45] font-medium text-ink empty:invisible data-on:bg-success-soft data-on:text-success">
+            {enabled === undefined ? null : enabled ? on : off}
+        </span>
     );
 }
