@@ -1,0 +1,249 @@
+/*
+ * Visual identity of the site: the 7Source design system's tokens and the semantic names shadcn components read.
+ * Copied from :root, .dark and @theme of the design system's generated css/globals.css. Change a value there first, then
+ * copy it here (docs/product/README.md).
+ * Light under :root, dark under .dark (next-themes sets the class).
+ */
+
+:root {
+    --brand-royal: #0044f5;
+    --brand-source-start: #002a69;
+    --brand-source-middle: #013d98;
+    --brand-source-end: #0152ca;
+    --brand-navy: #102b4d;
+    --brand-slate: #53657c;
+    --brand-mist: #f3f6fc;
+    --brand-white: #ffffff;
+    --surface-base: var(--brand-white);
+    --surface-subtle: #f6f8fc;
+    --surface-raised: var(--brand-white);
+    --surface-deep: var(--brand-source-start);
+    --ink: var(--brand-navy);
+    --ink-muted: var(--brand-slate);
+    --ink-on-deep: #ffffff;
+    --ink-on-deep-muted: #b9c8e6;
+    --border: #e4e9f2;
+    --border-strong: #7a8ca6;
+    --primary: var(--brand-royal);
+    --primary-hover: #0038cc;
+    --on-primary: #ffffff;
+    --accent-soft: #eaf0ff;
+    --accent-ink: var(--brand-royal);
+    --link: var(--brand-royal);
+    --link-on-deep: #a9c1ff;
+    --focus: var(--brand-royal);
+    --danger: #c0262d;
+    --success: #0f7a4a;
+    --success-soft: #e6f4ec;
+    --danger-soft: #fbeaea;
+    --warning: #8a5300;
+    --warning-soft: #fdf3e1;
+    --overlay: rgba(16, 43, 77, 0.45);
+    --shadow-sm: 0 1px 2px rgba(16, 43, 77, 0.08);
+    --shadow-md: 0 12px 32px rgba(16, 43, 77, 0.1);
+    --shadow-lg: 0 32px 80px rgba(0, 42, 105, 0.18);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    --container-max: 1200px;
+    --container-prose: 640px;
+    --header-height: 4rem;
+    --motion-fast: 150ms;
+    --motion-base: 220ms;
+    --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+    --z-sticky: 20;
+    --z-drawer: 40;
+    --z-modal: 50;
+    --z-popover: 60;
+    --z-toast: 70;
+    --radius: var(--radius-md);
+    --background: var(--surface-base);
+    --foreground: var(--ink);
+    --card: var(--surface-raised);
+    --card-foreground: var(--ink);
+    --popover: var(--surface-raised);
+    --popover-foreground: var(--ink);
+    --primary-foreground: var(--on-primary);
+    --secondary: var(--surface-subtle);
+    --secondary-foreground: var(--ink);
+    --muted: var(--surface-subtle);
+    --muted-foreground: var(--ink-muted);
+    --accent: var(--surface-subtle);
+    --accent-foreground: var(--ink);
+    --destructive: var(--danger);
+    --input: var(--border-strong);
+    --ring: var(--focus);
+    color-scheme: light;
+}
+
+.dark {
+    --brand-royal: #0044f5;
+    --brand-source-start: #002a69;
+    --brand-source-middle: #013d98;
+    --brand-source-end: #0152ca;
+    --brand-navy: #102b4d;
+    --brand-slate: #53657c;
+    --brand-mist: #f3f6fc;
+    --brand-white: #ffffff;
+    --surface-base: #0a0f1a;
+    --surface-subtle: #0f1624;
+    --surface-raised: #141c2d;
+    --surface-deep: var(--brand-source-start);
+    --ink: #f1f5fc;
+    --ink-muted: #98a6bc;
+    --ink-on-deep: #ffffff;
+    --ink-on-deep-muted: #b9c8e6;
+    --border: #1e2940;
+    --border-strong: #5f7396;
+    --primary: #2e62f7;
+    --primary-hover: #1f56f5;
+    --on-primary: #ffffff;
+    --accent-soft: #13234a;
+    --accent-ink: #a9c1ff;
+    --link: #8aacff;
+    --link-on-deep: #a9c1ff;
+    --focus: #8aacff;
+    --danger: #ff8a8f;
+    --success: #5fd3a0;
+    --success-soft: #0f2a22;
+    --danger-soft: #3a1518;
+    --warning: #f5c26b;
+    --warning-soft: #33260c;
+    --overlay: rgba(0, 0, 0, 0.6);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 32px 80px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+}
+
+/*
+ * Tones of the pixel drawings and the surfaces the site adds around them, outside the design system's generated file.
+ * 1 to 4 seed, 5 to 8 leaves, 9 and 10 wood, 11 fruit, 12 and 13 skin, 14 and 15 gift, 16 hair.
+ */
+:root {
+    --header-height: 4.25rem;
+    --surface-tint: #eaf0ff;
+    --surface-footer: #001d4a;
+    --px1: #002a69;
+    --px2: #0152ca;
+    --px3: #0044f5;
+    --px4: #8fb0ff;
+    --px5: #0b6b4b;
+    --px6: #12905f;
+    --px7: #22b573;
+    --px8: #9be8b8;
+    --px9: #002a69;
+    --px10: #0152ca;
+    --px11: #0044f5;
+    --px12: #e3a77c;
+    --px13: #a9683f;
+    --px14: #ffb938;
+    --px15: #e9503a;
+    --px16: #3b241a;
+}
+
+@media (min-width: 64rem) {
+    :root {
+        --header-height: 5rem;
+    }
+}
+
+.dark {
+    --surface-tint: #101c38;
+    --px1: #0038cc;
+    --px2: #2e62f7;
+    --px3: #5c86ff;
+    --px4: #c3d4ff;
+    --px5: #12905f;
+    --px6: #1eae74;
+    --px7: #3fd493;
+    --px8: #c5f5d8;
+    --px9: #2e62f7;
+    --px10: #5c86ff;
+    --px11: #c3d4ff;
+    --px13: #c4875a;
+    --px16: #6b432d;
+}
+
+/* A section that stays navy in both themes: its drawings, links and focus ring need the light tones. */
+.on-deep {
+    --link: var(--link-on-deep);
+    --focus: var(--link-on-deep);
+    --px1: #0152ca;
+    --px2: #2e62f7;
+    --px3: #5c86ff;
+    --px4: #c3d4ff;
+    --px5: #12905f;
+    --px6: #1eae74;
+    --px7: #3fd493;
+    --px8: #c5f5d8;
+    --px9: #2e62f7;
+    --px10: #5c86ff;
+    --px11: #c3d4ff;
+    color: var(--ink-on-deep);
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-brand-royal: var(--brand-royal);
+    --color-brand-source-start: var(--brand-source-start);
+    --color-brand-source-middle: var(--brand-source-middle);
+    --color-brand-source-end: var(--brand-source-end);
+    --color-brand-navy: var(--brand-navy);
+    --color-brand-slate: var(--brand-slate);
+    --color-brand-mist: var(--brand-mist);
+    --color-brand-white: var(--brand-white);
+    --color-surface-base: var(--surface-base);
+    --color-surface-subtle: var(--surface-subtle);
+    --color-surface-raised: var(--surface-raised);
+    --color-surface-deep: var(--surface-deep);
+    --color-surface-tint: var(--surface-tint);
+    --color-surface-footer: var(--surface-footer);
+    --color-ink: var(--ink);
+    --color-ink-muted: var(--ink-muted);
+    --color-ink-on-deep: var(--ink-on-deep);
+    --color-ink-on-deep-muted: var(--ink-on-deep-muted);
+    --color-border-strong: var(--border-strong);
+    --color-primary-hover: var(--primary-hover);
+    --color-on-primary: var(--on-primary);
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-ink: var(--accent-ink);
+    --color-link: var(--link);
+    --color-link-on-deep: var(--link-on-deep);
+    --color-focus: var(--focus);
+    --color-danger: var(--danger);
+    --color-success: var(--success);
+    --color-success-soft: var(--success-soft);
+    --color-danger-soft: var(--danger-soft);
+    --color-warning: var(--warning);
+    --color-warning-soft: var(--warning-soft);
+    --color-overlay: var(--overlay);
+    --font-sans: var(--font-manrope), system-ui, sans-serif;
+    --radius-sm: var(--radius-sm);
+    --radius-md: var(--radius-md);
+    --radius-lg: var(--radius-lg);
+    --radius-xl: var(--radius-xl);
+    --radius-full: var(--radius-full);
+    --shadow-sm: var(--shadow-sm);
+    --shadow-md: var(--shadow-md);
+    --shadow-lg: var(--shadow-lg);
+}
