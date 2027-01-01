@@ -1,0 +1,236 @@
+{
+    "Header": {
+        "navigation": "Main",
+        "skip": "Skip to content",
+        "home": "7Source, home page",
+        "tools": "Tools",
+        "about": "About",
+        "contact": "Contact",
+        "menu": "Menu",
+        "closeMenu": "Close menu",
+        "language": "Change language",
+        "theme": "Switch between light and dark theme"
+    },
+    "Motion": { "pause": "Pause animations", "play": "Play animations" },
+    "Footer": {
+        "navigation": "Footer",
+        "verse": "“The seed is the word of God.”",
+        "reference": "Luke 8:11, NKJV",
+        "ministry": "A ministry that supports the Seventh-day Adventist Church, an independent initiative of church members. We do not receive tithe or Promise offerings.",
+        "privacy": "Privacy",
+        "write": "Write to us",
+        "registration": "{name} · CNPJ {number}"
+    },
+    "SiteFacts": { "name": "7Source", "number": "70.857.399/0001-07", "date": "2027-01-01" },
+    "Sharing": { "alt": "A tree made of blue and green pixels, with the 7Source logo." },
+    "Home": {
+        "title": "7Source: free tools for your church",
+        "description": "Free tools to help the church serve and share the gospel, made by members of the Seventh-day Adventist Church. Meet Advenia.",
+        "heading": "Free tools to help your church serve and share the gospel",
+        "intro": "7Source is a ministry that supports the Seventh-day Adventist Church. Our first tool is Advenia, which organizes the local church's schedules.",
+        "meetAdvenia": "Meet Advenia",
+        "whyFree": "See why it is free",
+        "drawing": "A seed made of pixels sprouts and becomes a tree."
+    },
+    "Advenia": {
+        "logo": "Advenia",
+        "heading": "Sabbath comes, and there is no one to run the sound",
+        "before": {
+            "title": "How it usually goes",
+            "conversation": "Example of a conversation on Friday",
+            "sender": "Lucas",
+            "cancel": "Hi! Sorry, I forgot to tell you. I'm traveling and can't do the sound tomorrow.",
+            "you": "You",
+            "search": "Let me see if I can find someone…",
+            "askTiago": "Tiago, are you free tomorrow?",
+            "askSofia": "Sofia, how about you?",
+            "time": "Friday, 8:40 PM",
+            "body": "One person forgets to check the schedule. Another wants to swap and doesn't know who to ask. Whoever makes the schedule doesn't know who is free, and some people avoid leading a ministry just because of this."
+        },
+        "after": {
+            "title": "How it goes with Advenia",
+            "schedule": "Example of a schedule in Advenia",
+            "service": "Divine Worship",
+            "time": "Saturday, January 9 · 10:45 AM",
+            "team": {
+                "welcome": { "role": "Welcome", "person": "Mateus Souza" },
+                "music": { "role": "Music", "person": "Camila Silva" },
+                "preaching": { "role": "Preaching", "person": "Pastor Marcos Oliveira" },
+                "sound": { "role": "Audio desk", "person": "Lucas Ferreira", "substitute": "Tiago Nunes" },
+                "projection": { "role": "Projection", "person": "Sofia Almeida" }
+            },
+            "status": { "confirmed": "Confirmed", "waiting": "Waiting", "declined": "Can't make it", "count": "{number} of 5 confirmed" },
+            "steps": {
+                "published": "Schedule published. The team has been notified.",
+                "replacement": "Lucas will be traveling and asked Tiago to take over the sound.",
+                "accepted": "Tiago accepted. The schedule is ready again.",
+                "ready": "Schedule ready. Everyone has been notified."
+            },
+            "body": "Each person gets the notice and replies. Anyone who can't make it asks a teammate to take over. The leader sees right away who has confirmed."
+        },
+        "next": "We started with schedules. Little by little, Advenia will meet other needs of the local church. The app for Android and iPhone is in development.",
+        "visit": "Visit the Advenia site",
+        "requirements": "To install it, the church needs a server and someone with technical knowledge. Hosting may have costs. Example with fictional names."
+    },
+    "PuzzleShaper": {
+        "logo": "PuzzleShaper",
+        "status": "In development",
+        "heading": "Create puzzle magazines to raise funds",
+        "need": "Renovating the children's room, buying an instrument, helping someone go to camp: every church has a project waiting for money. And many people enjoy puzzles.",
+        "intro": "PuzzleShaper is a generator of puzzle magazines, with crosswords, word searches and more. Your church chooses the themes, the words and the cover, and it puts the pages together. Every magazine created is unique.",
+        "steps": {
+            "theme": { "title": "Choose the theme", "body": "A book of the Bible, your church's history, your town's anniversary." },
+            "magazine": {
+                "title": "Put the magazine together",
+                "body": "With your cover, your texts, word searches, crosswords and other puzzles."
+            },
+            "print": {
+                "title": "Print and sell",
+                "body": "The file comes out ready for the print shop. The money from sales stays with the church."
+            }
+        },
+        "digital": "You can also use the magazine in digital form. PuzzleShaper will be free, and its code will be public.",
+        "magazine": {
+            "pages": "Magazine pages",
+            "caption": "Illustrative image, with a fictional church.",
+            "cover": {
+                "button": "Cover",
+                "alt": "Cover of the magazine Bible Puzzles, with a boat on the sea, a big fish and the words: by buying this magazine, you help renovate the children's room at Hope Central Church."
+            },
+            "crossword": { "button": "Crossword", "alt": "Crossword page about Jonah and the big fish." },
+            "wordSearch": { "button": "Word search", "alt": "Word search page about the parable of the sower." }
+        }
+    },
+    "Plans": {
+        "heading": "What else do we want to create?",
+        "body": "We want to create games, books, videos and other materials to share the gospel, made with the help of artificial intelligence."
+    },
+    "Free": {
+        "heading": "Why is it free?",
+        "verse": "“Freely you have received, freely give.”",
+        "reference": "Matthew 10:8, NKJV",
+        "drawing": "One person gives a gift to another.",
+        "gospel": "The gospel is free, and so is what we make to share it.",
+        "story": "For many years we have wanted to create tools that help the church take the gospel further. Today, with the help of artificial intelligence, we can bring to life ideas that had been waiting for years. We review everything before publishing.",
+        "purpose": "It is our way of helping the work move forward, so that Jesus may come soon.",
+        "anyChurch": { "title": "Any church can use it", "body": "Of any size, anywhere. There is no charge and no paid version." },
+        "publicCode": {
+            "title": "The code is public",
+            "body": "Anyone can see how the applications we have already published work, use them and adapt them. <link>See it on GitHub</link>"
+        },
+        "independent": {
+            "title": "Your church does not depend on us",
+            "body": "Each church can have its own installation. If 7Source ever stops, the applications keep working."
+        },
+        "ministry": {
+            "title": "What is a supporting ministry?",
+            "body": "It is an independent initiative of church members who work in harmony with the church's teachings to support its mission. <link>Learn more about 7Source</link>"
+        }
+    },
+    "Team": {
+        "heading": "Who is behind 7Source?",
+        "samoa": { "name": "Sâmoa Oliveira", "role": "Coordinator", "photo": "Photo of Sâmoa Oliveira" },
+        "kim": { "name": "Kim Tiago Baptista", "role": "Developer", "photo": "Photo of Kim Tiago Baptista" }
+    },
+    "About": {
+        "title": "About | 7Source",
+        "description": "Find out who we are, how 7Source began, how we relate to the Seventh-day Adventist Church and how to contact us.",
+        "heading": "From the church, for the church",
+        "intro": "We are members of the Seventh-day Adventist Church. We create free tools to help the church serve and share the gospel.",
+        "drawing": "A church between two trees, drawn with pixels.",
+        "beginning": {
+            "title": "How did 7Source begin?",
+            "need": "As church members, we saw a lack of materials and tools to help people serve and share the gospel.",
+            "areas": "We noticed it in several areas: in materials for evangelism, when raising funds for a project, in organizing the schedules.",
+            "first": "7Source was created to help the church with these needs. Advenia, which organizes schedules, was the first tool to be ready, and we are already creating others.",
+            "drawing": "An open book, a calendar and a crossword page."
+        },
+        "church": {
+            "title": "How do we relate to the church?",
+            "harmony": "We are members of the Seventh-day Adventist Church and work in harmony with its teachings.",
+            "independence": "7Source is not part of the church's administration and does not speak on its behalf."
+        },
+        "principles": {
+            "title": "What guides us",
+            "bible": {
+                "title": "Faithful to the Bible",
+                "body": "What we create is in harmony with the Bible and the teachings of the Seventh-day Adventist Church."
+            },
+            "service": {
+                "title": "Made to serve",
+                "body": "Each tool comes from a real need of people who teach, lead or care for others."
+            },
+            "open": { "title": "Open to everyone", "body": "You don't need to be Adventist to use what we create." }
+        },
+        "ai": {
+            "title": "How do we use artificial intelligence?",
+            "body": "Artificial intelligence helps us create the tools and the other materials. We review everything before publishing.",
+            "drawing": "A checked page, with a green check mark."
+        }
+    },
+    "Contact": {
+        "heading": "Contact",
+        "reply": "We read every message and reply as soon as we can. We use your email address only to reply to you.",
+        "errorTitle": "Found an error?",
+        "error": "Tell us what you tried to do, what happened and on which device. Do not send names, phone numbers or screenshots with church members' data.",
+        "drawing": "An envelope."
+    },
+    "Privacy": {
+        "title": "Privacy | 7Source",
+        "description": "Find out what data the 7Source site receives, what it is for and how to turn off the measurement of visits and performance.",
+        "heading": "Privacy",
+        "intro": "What this site receives when you visit it, and what you can decide.",
+        "updated": "Updated on {date}",
+        "index": "On this page",
+        "measurement": {
+            "title": "Measurement of visits and performance",
+            "label": "Allow measurement",
+            "on": "On in this browser",
+            "off": "Off in this browser",
+            "choice": "Your choice applies to this browser. It does not change the hosting or erase past measurements."
+        },
+        "received": {
+            "title": "What the site receives",
+            "data": "Data",
+            "what": "What it is",
+            "why": "What it is for",
+            "on": "On",
+            "off": "Off",
+            "hosting": {
+                "title": "Hosting and security",
+                "what": "Request data, including the IP address.",
+                "why": "To deliver and protect the site."
+            },
+            "visits": {
+                "title": "Visits",
+                "what": "Page, where the visit came from, approximate location and device.",
+                "why": "To know what is useful."
+            },
+            "performance": { "title": "Performance", "what": "Page speed, device, network and country.", "why": "To find slow pages." },
+            "cookies": "Measurement uses no cookies, and we do not use it to identify you. The site has no accounts, forms or ads."
+        },
+        "processor": {
+            "title": "Who processes this data",
+            "body": "Vercel hosts the site, provides the measurements and processes the data in the United States and in other countries where it or its suppliers operate. It does not state a fixed period for keeping access records.",
+            "notice": "Vercel's privacy notice"
+        },
+        "storage": {
+            "title": "What stays in your browser",
+            "body": "Your choice about measurement, and the light or dark theme if you change it. They stay until you change them or clear the site's data. The language comes from the page's address."
+        },
+        "rights": {
+            "title": "Your rights",
+            "body": "You can ask how we handle your data, request access, correction or deletion, and object to the processing. Write to us:",
+            "authority": "You can also contact Brazil's National Data Protection Authority (ANPD)."
+        },
+        "responsible": { "title": "Who is responsible for the data" }
+    },
+    "NotFound": {
+        "title": "Page not found | 7Source",
+        "heading": "Page not found",
+        "description": "The address may be incomplete or may have changed.",
+        "drawing": "The number 404, drawn with pixels that ripple.",
+        "home": "Go to the home page",
+        "tools": "See the tools"
+    }
+}

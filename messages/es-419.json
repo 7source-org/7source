@@ -1,0 +1,248 @@
+{
+    "Header": {
+        "navigation": "Principal",
+        "skip": "Ir al contenido",
+        "home": "7Source, página de inicio",
+        "tools": "Herramientas",
+        "about": "Acerca de",
+        "contact": "Contacto",
+        "menu": "Menú",
+        "closeMenu": "Cerrar menú",
+        "language": "Cambiar idioma",
+        "theme": "Alternar entre tema claro y oscuro"
+    },
+    "Motion": { "pause": "Pausar animaciones", "play": "Activar animaciones" },
+    "Footer": {
+        "navigation": "Pie de página",
+        "verse": "“La semilla es la palabra de Dios.”",
+        "reference": "Lucas 8:11, RVR1960",
+        "ministry": "Ministerio de apoyo a la Iglesia Adventista del Séptimo Día, una iniciativa independiente de miembros de la iglesia. No recibimos diezmos ni pactos.",
+        "privacy": "Privacidad",
+        "write": "Escríbenos",
+        "registration": "{name} · CNPJ {number}"
+    },
+    "SiteFacts": { "name": "7Source", "number": "70.857.399/0001-07", "date": "2027-01-01" },
+    "Sharing": { "alt": "Un árbol hecho de píxeles azules y verdes, con el logo de 7Source." },
+    "Home": {
+        "title": "7Source: herramientas gratuitas para tu iglesia",
+        "description": "Herramientas gratuitas para que la iglesia sirva y comparta el evangelio, hechas por miembros de la Iglesia Adventista del Séptimo Día. Conoce Advenia.",
+        "heading": "Herramientas gratuitas para que tu iglesia sirva y comparta el evangelio",
+        "intro": "7Source es un ministerio de apoyo a la Iglesia Adventista del Séptimo Día. Nuestra primera herramienta es Advenia, que organiza los turnos de la iglesia local.",
+        "meetAdvenia": "Conoce Advenia",
+        "whyFree": "Mira por qué es gratis",
+        "drawing": "Una semilla hecha de píxeles brota y se convierte en un árbol."
+    },
+    "Advenia": {
+        "logo": "Advenia",
+        "heading": "Llega el sábado, y falta alguien en el sonido",
+        "before": {
+            "title": "Cómo suele ser",
+            "conversation": "Ejemplo de conversación del viernes",
+            "sender": "Lucas",
+            "cancel": "Hermano, me olvidé de avisar. Voy a viajar y no puedo estar en el sonido mañana.",
+            "you": "Tú",
+            "search": "Voy a ver si encuentro a alguien…",
+            "askTiago": "Tiago, ¿estás libre mañana?",
+            "askSofia": "Sofia, ¿y tú?",
+            "time": "Viernes, 20:40",
+            "body": "Uno se olvida de mirar su turno. Otro quiere cambiar y no sabe con quién. Quien arma los turnos no sabe quién está libre, y hay quienes evitan liderar un ministerio solo por eso."
+        },
+        "after": {
+            "title": "Cómo es con Advenia",
+            "schedule": "Ejemplo de turnos en Advenia",
+            "service": "Culto Divino",
+            "time": "Sábado 9 de enero · 10:45",
+            "team": {
+                "welcome": { "role": "Recepción", "person": "Mateus Souza" },
+                "music": { "role": "Música", "person": "Camila Silva" },
+                "preaching": { "role": "Predicación", "person": "Pr. Marcos Oliveira" },
+                "sound": { "role": "Consola de sonido", "person": "Lucas Ferreira", "substitute": "Tiago Nunes" },
+                "projection": { "role": "Proyección", "person": "Sofia Almeida" }
+            },
+            "status": {
+                "confirmed": "Confirmado",
+                "waiting": "Pendiente",
+                "declined": "No podrá ir",
+                "count": "{number} de 5 confirmados"
+            },
+            "steps": {
+                "published": "Turnos publicados. El equipo recibió el aviso.",
+                "replacement": "Lucas va a viajar y le pidió a Tiago que se encargue del sonido.",
+                "accepted": "Tiago aceptó. Los turnos están listos de nuevo.",
+                "ready": "Turnos listos. Todos ya recibieron el aviso."
+            },
+            "body": "Cada persona recibe el aviso y responde. Si no puede ir, le pide a un compañero que tome su lugar. El líder ve al instante quién confirmó."
+        },
+        "next": "Empezamos por los turnos. Poco a poco, Advenia atenderá otras necesidades de la iglesia local. La aplicación para Android y iPhone está en desarrollo.",
+        "visit": "Visitar el sitio de Advenia",
+        "requirements": "Para instalarlo, la iglesia necesita un servidor y a alguien con conocimientos técnicos. El alojamiento puede tener costos. Ejemplo con nombres ficticios."
+    },
+    "PuzzleShaper": {
+        "logo": "PuzzleShaper",
+        "status": "En desarrollo",
+        "heading": "Crea revistas de pasatiempos para recaudar fondos",
+        "need": "Reformar la sala de los niños, comprar un instrumento, ayudar a alguien a ir al campamento: toda iglesia tiene un proyecto que espera dinero. Y a mucha gente le gustan los pasatiempos.",
+        "intro": "PuzzleShaper es un generador de revistas de pasatiempos, como crucigramas y sopas de letras. Tu iglesia elige los temas, las palabras y la portada, y PuzzleShaper arma las páginas. Cada revista creada es única.",
+        "steps": {
+            "theme": { "title": "Elige el tema", "body": "Un libro de la Biblia, la historia de tu iglesia, el aniversario de la ciudad." },
+            "magazine": {
+                "title": "Arma la revista",
+                "body": "Con tu portada, tus textos, sopas de letras, crucigramas y otros pasatiempos."
+            },
+            "print": {
+                "title": "Imprime y vende",
+                "body": "El archivo sale listo para la imprenta. El dinero de las ventas queda para la iglesia."
+            }
+        },
+        "digital": "También puedes usar la revista en formato digital. PuzzleShaper será gratuito, y su código será público.",
+        "magazine": {
+            "pages": "Páginas de la revista",
+            "caption": "Imagen ilustrativa, con una iglesia ficticia.",
+            "cover": {
+                "button": "Portada",
+                "alt": "Portada de la revista Pasatiempos de la Biblia, con un barco en el mar, un gran pez y la frase: al comprar esta revista, ayudas a reformar la sala de los niños de la Iglesia Esperanza Central."
+            },
+            "crossword": { "button": "Crucigrama", "alt": "Página de crucigrama sobre Jonás y el gran pez." },
+            "wordSearch": { "button": "Sopa de letras", "alt": "Página de sopa de letras sobre la parábola del sembrador." }
+        }
+    },
+    "Plans": {
+        "heading": "¿Qué más queremos crear?",
+        "body": "Queremos crear juegos, libros, videos y otros materiales para compartir el evangelio, hechos con la ayuda de la inteligencia artificial."
+    },
+    "Free": {
+        "heading": "¿Por qué es gratis?",
+        "verse": "“De gracia recibisteis, dad de gracia.”",
+        "reference": "Mateo 10:8, RVR1960",
+        "drawing": "Una persona le entrega un regalo a otra.",
+        "gospel": "El evangelio es gratuito, y lo que hacemos para compartirlo también.",
+        "story": "Desde hace muchos años deseamos crear herramientas que ayuden a la iglesia a llevar el evangelio adelante. Hoy, con la ayuda de la inteligencia artificial, logramos hacer realidad ideas que esperaban desde hace años. Revisamos todo antes de publicar.",
+        "purpose": "Es nuestra forma de ayudar a que la obra avance, para que Jesús vuelva pronto.",
+        "anyChurch": {
+            "title": "Cualquier iglesia puede usarlo",
+            "body": "De cualquier tamaño y en cualquier lugar. No hay cobros ni versión de pago."
+        },
+        "publicCode": {
+            "title": "El código es público",
+            "body": "Cualquier persona puede ver cómo funcionan las aplicaciones que ya publicamos, usarlas y adaptarlas. <link>Ver en GitHub</link>"
+        },
+        "independent": {
+            "title": "Tu iglesia no depende de nosotros",
+            "body": "Cada iglesia puede tener su propia instalación. Si un día 7Source deja de existir, las aplicaciones siguen funcionando."
+        },
+        "ministry": {
+            "title": "¿Qué es un ministerio de apoyo?",
+            "body": "Es una iniciativa independiente de miembros de la iglesia, que trabajan en armonía con sus enseñanzas para apoyar su misión. <link>Conoce más sobre 7Source</link>"
+        }
+    },
+    "Team": {
+        "heading": "¿Quiénes hacen 7Source?",
+        "samoa": { "name": "Sâmoa Oliveira", "role": "Coordinadora", "photo": "Foto de Sâmoa Oliveira" },
+        "kim": { "name": "Kim Tiago Baptista", "role": "Desarrollador", "photo": "Foto de Kim Tiago Baptista" }
+    },
+    "About": {
+        "title": "Acerca de | 7Source",
+        "description": "Conoce quiénes somos, cómo empezó 7Source, cuál es nuestra relación con la Iglesia Adventista del Séptimo Día y cómo contactarnos.",
+        "heading": "De la iglesia, para la iglesia",
+        "intro": "Somos miembros de la Iglesia Adventista del Séptimo Día. Creamos herramientas gratuitas para que la iglesia sirva y comparta el evangelio.",
+        "drawing": "Una iglesia entre dos árboles, dibujada con píxeles.",
+        "beginning": {
+            "title": "¿Cómo empezó 7Source?",
+            "need": "Como miembros de la iglesia, veíamos que faltaban materiales y herramientas para ayudar a las personas a servir y a compartir el evangelio.",
+            "areas": "Esa falta aparecía en varias áreas: en el material para evangelizar, al recaudar fondos para un proyecto, en la organización de los turnos.",
+            "first": "7Source surgió para ayudar a la iglesia con esas necesidades. Advenia, que organiza los turnos, fue la primera herramienta en estar lista, y ya estamos creando otras.",
+            "drawing": "Un libro abierto, un calendario y una página de crucigrama."
+        },
+        "church": {
+            "title": "¿Cuál es nuestra relación con la iglesia?",
+            "harmony": "Somos miembros de la Iglesia Adventista del Séptimo Día y trabajamos en armonía con sus enseñanzas.",
+            "independence": "7Source no forma parte de la administración de la iglesia ni habla en su nombre."
+        },
+        "principles": {
+            "title": "Lo que nos orienta",
+            "bible": {
+                "title": "Fiel a la Biblia",
+                "body": "Lo que creamos está en armonía con la Biblia y con las enseñanzas de la Iglesia Adventista del Séptimo Día."
+            },
+            "service": {
+                "title": "Hecho para servir",
+                "body": "Cada herramienta nace de una necesidad real de quienes enseñan, lideran o cuidan de otras personas."
+            },
+            "open": { "title": "Abierto a todos", "body": "No necesitas ser adventista para usar lo que creamos." }
+        },
+        "ai": {
+            "title": "¿Cómo usamos la inteligencia artificial?",
+            "body": "La inteligencia artificial nos ayuda a crear las herramientas y los otros materiales. Antes de publicar, revisamos todo.",
+            "drawing": "Una página revisada, con una marca verde."
+        }
+    },
+    "Contact": {
+        "heading": "Contacto",
+        "reply": "Leemos todos los mensajes y respondemos lo antes posible. Usamos tu correo electrónico solo para responderte.",
+        "errorTitle": "¿Encontraste un error?",
+        "error": "Cuéntanos qué intentaste hacer, qué pasó y en qué dispositivo. No envíes nombres, teléfonos ni capturas de pantalla con datos de miembros de la iglesia.",
+        "drawing": "Un sobre."
+    },
+    "Privacy": {
+        "title": "Privacidad | 7Source",
+        "description": "Conoce qué datos recibe el sitio de 7Source, para qué sirven y cómo desactivar la medición de visitas y rendimiento.",
+        "heading": "Privacidad",
+        "intro": "Lo que este sitio recibe cuando lo visitas, y lo que puedes decidir.",
+        "updated": "Actualizado el {date}",
+        "index": "En esta página",
+        "measurement": {
+            "title": "Medición de visitas y rendimiento",
+            "label": "Permitir la medición",
+            "on": "Activada en este navegador",
+            "off": "Desactivada en este navegador",
+            "choice": "Tu elección vale para este navegador. No cambia el alojamiento ni borra mediciones anteriores."
+        },
+        "received": {
+            "title": "Lo que el sitio recibe",
+            "data": "Dato",
+            "what": "Qué es",
+            "why": "Para qué",
+            "on": "Activada",
+            "off": "Desactivada",
+            "hosting": {
+                "title": "Alojamiento y seguridad",
+                "what": "Datos del acceso, incluida la dirección IP.",
+                "why": "Para entregar y proteger el sitio."
+            },
+            "visits": {
+                "title": "Visitas",
+                "what": "Página, origen del acceso, ubicación aproximada y dispositivo.",
+                "why": "Para saber qué es útil."
+            },
+            "performance": {
+                "title": "Rendimiento",
+                "what": "Velocidad de la página, dispositivo, red y país.",
+                "why": "Para encontrar páginas lentas."
+            },
+            "cookies": "La medición no usa cookies, y no la usamos para identificarte. El sitio no tiene cuentas, formularios ni anuncios."
+        },
+        "processor": {
+            "title": "Quién procesa esos datos",
+            "body": "Vercel aloja el sitio, proporciona las mediciones y procesa los datos en Estados Unidos y en otros países donde operan Vercel o sus proveedores. No informa un plazo fijo para conservar los registros de acceso.",
+            "notice": "Aviso de privacidad de Vercel (en inglés)"
+        },
+        "storage": {
+            "title": "Lo que queda en tu navegador",
+            "body": "Tu elección sobre la medición y el tema claro u oscuro, si lo cambias. Quedan hasta que los cambies o borres los datos del sitio. El idioma viene de la dirección de la página."
+        },
+        "rights": {
+            "title": "Tus derechos",
+            "body": "Puedes preguntar cómo tratamos tus datos, pedir acceso, corrección o eliminación y oponerte al tratamiento. Escríbenos:",
+            "authority": "También puedes acudir a la Autoridad Nacional de Protección de Datos de Brasil (ANPD)."
+        },
+        "responsible": { "title": "Quién responde por los datos" }
+    },
+    "NotFound": {
+        "title": "Página no encontrada | 7Source",
+        "heading": "Página no encontrada",
+        "description": "La dirección puede estar incompleta o haber cambiado.",
+        "drawing": "El número 404, dibujado con píxeles que ondulan.",
+        "home": "Ir al inicio",
+        "tools": "Ver las herramientas"
+    }
+}
