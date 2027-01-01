@@ -1,0 +1,101 @@
+# Continuous integration: the same gates a contributor runs locally, on every pull request and on main.
+#   check  → lint, markdown, typecheck, Prettier and unit tests
+#   e2e    → Playwright against a production build
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# A new push to the same branch/PR cancels the run in progress
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# Actions are pinned to a commit SHA (a moved tag can't change what runs); the comment is the version.
+# To update one: resolve the new tag with `git ls-remote --tags https://github.com/<owner>/<repo>` and replace both.
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+
+jobs:
+  check:
+    name: Lint, types and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check commit messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TIP: ${{ github.event.pull_request.head.sha || github.sha }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          set -eo pipefail
+          merge=$(git rev-list --merges --max-count=1 "$TIP")
+          if [[ -n "$merge" ]]; then
+            echo "::error::Merge commit $merge found. Rebase the topic branch onto main."
+            exit 1
+          fi
+          if [[ -n "$TITLE" ]]; then printf '%s\n' "$TITLE" | npx commitlint; fi
+          if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+            npx commitlint --from "$BASE" --to "$TIP"
+          else
+            root=$(git rev-list --max-parents=0 "$TIP")
+            git show -s --format=%B "$root" | npx commitlint
+            if [[ "$root" != "$TIP" ]]; then npx commitlint --from "$root" --to "$TIP"; fi
+          fi
+
+      - run: npm run check
+
+  e2e:
+    name: E2E on the production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chrome
+
+      - run: npm run test:e2e:prod
+      - name: Exercise both measurement SDKs with simulated Vercel endpoints
+        run: npm run test:e2e:prod -- measurement.spec.ts csp.spec.ts
+        env:
+          VERCEL: "1"
+          VERCEL_ENV: preview
+
+      - name: Test report
+        if: failure()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: playwright
+          path: |
+            tests/e2e/test-results/
+            .next/e2e-server.log
+            junit.xml
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: ignore

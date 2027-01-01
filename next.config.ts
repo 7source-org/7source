@@ -1,0 +1,54 @@
+import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+// Both v2 SDKs use same-origin paths, including Vercel's dynamic intake URLs.
+// https://vercel.com/docs/analytics/package and https://vercel.com/docs/speed-insights/package
+const development = process.env.NODE_ENV === "development";
+const contentSecurityPolicy = [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ""}`,
+    "style-src 'self' 'unsafe-inline'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    ...(!development ? ["upgrade-insecure-requests"] : []),
+].join("; ");
+
+const securityHeaders = [
+    { key: "Content-Security-Policy", value: contentSecurityPolicy },
+    { key: "X-Content-Type-Options", value: "nosniff" },
+    { key: "X-Frame-Options", value: "DENY" },
+    { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+    { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+    // Browsers ignore it over plain HTTP, so it is harmless in development
+    { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+];
+
+const nextConfig: NextConfig = {
+    poweredByHeader: false,
+    // `next build` checks the site's types only: a test still red never blocks a production build (`npm run typecheck`
+    // checks the tests).
+    typescript: { tsconfigPath: "tsconfig.build.json" },
+    // `next dev` only: serve dev assets and the HMR socket to any host, so it works behind a remote proxy (code-server's
+    // port domains, a tunnel). Next.js has no "allow all" switch and rejects a bare `*`/`**`; `**.*` matches any host
+    // with a dot (localhost is always allowed). Production builds ignore this option.
+    allowedDevOrigins: ["**.*"],
+    experimental: {
+        // Turbopack's on-disk cache is never garbage-collected: it can grow `.next` to several GB on this shared
+        // machine and slowed builds down. Both `next dev` and `next build` start from scratch.
+        turbopackFileSystemCacheForDev: false,
+        turbopackFileSystemCacheForBuild: false,
+    },
+    async headers() {
+        const headers =
+            process.env.VERCEL_ENV === "production" ? securityHeaders : [...securityHeaders, { key: "X-Robots-Tag", value: "noindex" }];
+        return [{ source: "/(.*)", headers }];
+    },
+};
+
+// i18n: resolves the locale per request in src/i18n/request.ts
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+export default withNextIntl(nextConfig);

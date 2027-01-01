@@ -1,0 +1,19 @@
+# Ignore artifacts:
+build
+coverage
+dist
+out
+public
+styles
+node_modules
+# The next dev block is rewritten by Next.js: formatting it would make next dev rewrite it again
+AGENTS.md
+.next
+.vscode
+# Skills installed from mattpocock/skills by `npx skills`, kept byte-identical with upstream (.agents/skills/README.md)
+.agents/skills/*/
+.claude/skills/
+# Written by `npx skills` (.agents/skills/README.md): formatting it would show up as a change on every update
+skills-lock.json
+# Other checkouts of this repository, left by agents
+.claude/worktrees/
