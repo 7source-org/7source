@@ -6,8 +6,12 @@ const [, [, abouts], [, privacies]] = routes;
 
 async function expectBelowHeader(page: Page, heading: Locator) {
     await expect(heading).toBeInViewport({ ratio: 1 });
-    const header = await page.getByRole("banner").boundingBox();
-    expect((await heading.boundingBox())?.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+    await expect
+        .poll(async () => {
+            const header = await page.getByRole("banner").boundingBox();
+            return (await heading.boundingBox())!.y - header!.y - header!.height;
+        })
+        .toBeGreaterThanOrEqual(0);
 }
 
 for (const [index, [, locale, { Header, Footer, Advenia, Contact }]] of languages.entries()) {
@@ -31,9 +35,14 @@ for (const [index, [, locale, { Header, Footer, Advenia, Contact }]] of language
             await open(Header.about);
             await expect(page).toHaveURL(about);
             await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
+            const contact = page.getByRole("heading", { name: Contact.heading });
             await open(Header.contact);
             await expect(page).toHaveURL(about + "#contact");
-            await expectBelowHeader(page, page.getByRole("heading", { name: Contact.heading }));
+            await expectBelowHeader(page, contact);
+            await page.evaluate(() => window.scrollTo(0, 0));
+            await expect(contact).not.toBeInViewport();
+            await open(Header.contact);
+            await expectBelowHeader(page, contact);
             await expect(page.getByRole("main").getByRole("link", { name: "hello@7source.org" })).toHaveAttribute(
                 "href",
                 "mailto:hello@7source.org",
@@ -55,6 +64,7 @@ for (const [index, [, locale, { Header, Footer, Advenia, Contact }]] of language
         ]) {
             await footer.getByRole("link", { name, exact: true }).click();
             await expect(page).toHaveURL(address);
+            if (name === Header.contact) await expectBelowHeader(page, page.getByRole("heading", { name: Contact.heading }));
         }
         await expectBelowHeader(page, page.getByRole("heading", { name: Advenia.heading }));
     });
