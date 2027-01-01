@@ -42,7 +42,15 @@ export function PixelDrawing({ drawing, size, label, scene, className }: Props) 
         // The theme is a class on the document, written after this component's effects run.
         const theme = new MutationObserver(refresh);
         theme.observe(document.documentElement, { attributeFilter: ["class"] });
+        // The density also changes without a resize, as in a browser zoom. Each query only notices the next change.
+        const density = new AbortController();
+        const watchDensity = () => {
+            const query = matchMedia(`(resolution: ${devicePixelRatio}dppx)`);
+            query.addEventListener("change", () => (refresh(), watchDensity()), { once: true, signal: density.signal });
+        };
+        watchDensity();
         return () => {
+            density.abort();
             resize.disconnect();
             theme.disconnect();
             current.dispose();

@@ -15,6 +15,7 @@ export class PixelCanvas {
     private drawing: Drawing = { columns: 1, rows: 1, cells: [] };
     private pixels: Pixel[] = [];
     private colors: string[] = [];
+    /** The scheduled animation frame, or 0 while nothing moves. */
     private frame = 0;
     private waving = false;
 
@@ -60,10 +61,10 @@ export class PixelCanvas {
         this.frame = requestAnimationFrame(step);
     }
 
-    /** Paints again after the size or the theme changes. */
+    /** Paints again after the size, the pixel density or the theme changes. An animation does it in its next frame. */
     refresh() {
         this.readColors();
-        this.paint(1);
+        if (!this.frame) this.paint(1);
     }
 
     dispose() {
@@ -71,6 +72,7 @@ export class PixelCanvas {
     }
 
     private settle() {
+        this.frame = 0;
         this.pixels = this.drawing.cells.map((cell) => ({ from: cell, to: cell, delay: 0 }));
         this.paint(1);
     }
