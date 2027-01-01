@@ -23,4 +23,7 @@ paths:
   with no method falls back to a native GET that puts every field in the URL.
 - Accessibility (WCAG 2.2 AA): icon-only buttons have `aria-label`; one `h1` per page; new pages go into the list of
   `tests/e2e/specs/accessibility.spec.ts` (axe, light and dark). Theme changes keep 4.5:1 text contrast.
-- Motion is subtle and off under `prefers-reduced-motion`.
+- Motion is subtle and off under `prefers-reduced-motion`, until the visitor turns it on with `PauseButton`. A scene takes its
+  step from `useSteps` (`src/components/motion/motion.tsx`) and shows its finished state for `null`.
+- Drawings are figures of `src/components/pixels/figures.ts` shown by `PixelDrawing`: give `label` to one that means something,
+  otherwise it is hidden from screen readers.

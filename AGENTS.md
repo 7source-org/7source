@@ -72,7 +72,8 @@ All scripts live in `package.json`. Non-obvious local conventions:
 
 ```text
 src/app/          fonts, globals.css, theme.css (design system tokens), favicons; pages and layout in [locale]/
-src/components/   components; home/ has one file per section of the home page, ui/ holds what shadcn generates
+src/components/   components; home/ has one file per section of the home page, pixels/ the drawings, motion/ what
+                  pauses and times the animations, ui/ holds what shadcn generates
 src/i18n/         languages, their addresses and navigation
 src/lib/          site facts (contact, registration) and utils
 src/proxy.ts      language routing; skips every file type in public/
