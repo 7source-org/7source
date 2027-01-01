@@ -14,6 +14,8 @@ The first version of the site will be 0.1.0.
   the visitor's language.
 - The PuzzleShaper section of Home: how a church can raise funds with puzzle magazines, beside an example magazine in each
   language that turns its pages and circles words.
+- The rest of Home: what 7Source wants to create next, why everything is free, what a supporting ministry is, and the people
+  behind 7Source.
 - A menu with the tools, About and the contact, and a footer that says who 7Source is.
 - Light and dark themes that follow the device until the visitor chooses one.
 - A choice on Privacy that turns off the measurement of visits and performance.

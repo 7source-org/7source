@@ -80,7 +80,7 @@ src/proxy.ts      language routing; skips every file type in public/
 messages/         the texts of every page, one file per language, one namespace per page or section
 next.config.ts    security headers and redirects of addresses that left the site
 src/fonts/        Manrope, from the brand kit
-public/           logos (brand/), pages of the example magazine and web manifest icons
+public/           logos (brand/), photographs (team/), pages of the example magazine and web manifest icons
 scripts/          e2e against a production build; magazine/ draws the pages of the example magazine again
 tests/e2e/        Playwright specs and setup
 ```

@@ -176,6 +176,41 @@ test("the opening leads to Advenia below the header", async ({ page }) => {
     }
 });
 
+test("the opening leads to why it is free, and from there to About and the public code", async ({ page }) => {
+    for (const width of [1280, 390]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto("/");
+        await page.getByRole("link", { name: "Saiba por que é de graça" }).click();
+        const heading = page.getByRole("heading", { name: "Por que é de graça?" });
+        await expect(heading).toBeInViewport({ ratio: 1 });
+        const header = await page.getByRole("banner").boundingBox();
+        expect((await heading.boundingBox())?.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+    }
+    await expect(page.getByRole("link", { name: "Ver no GitHub" })).toHaveAttribute("href", "https://github.com/7source-org");
+    await page.getByRole("link", { name: "Saiba mais sobre a 7Source" }).click();
+    await expect(page).toHaveURL("/sobre");
+});
+
+for (const [index, [address]] of schedules.entries()) {
+    const [, locale, { Team }] = languages[index];
+
+    test(`the team in ${locale} fits every screen, with photographs no larger than they were approved`, async ({ page }) => {
+        await page.goto(address);
+        for (const width of [1440, 768, 639, 320]) {
+            await page.setViewportSize({ width, height: 900 });
+            for (const { name, role, photo } of [Team.samoa, Team.kim]) {
+                const person = page.getByRole("listitem").filter({ hasText: name });
+                await person.scrollIntoViewIfNeeded();
+                await expect(person.getByText(role)).toBeInViewport();
+                const picture = person.getByRole("img", { name: photo });
+                await expect.poll(() => picture.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBeTruthy();
+                expect((await picture.boundingBox())?.width, `${name} at ${width}px`).toBeLessThanOrEqual(402);
+                expect(await person.evaluate((card) => card.scrollWidth - card.clientWidth), `${name} at ${width}px`).toBe(0);
+            }
+        }
+    });
+}
+
 test("reduced motion shows the finished schedule", async ({ page }) => {
     await page.clock.install();
     await page.emulateMedia({ reducedMotion: "reduce" });
