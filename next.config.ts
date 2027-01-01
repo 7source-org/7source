@@ -50,8 +50,8 @@ const nextConfig: NextConfig = {
     // with a dot (localhost is always allowed). Production builds ignore this option.
     allowedDevOrigins: ["**.*"],
     experimental: {
-        // Turbopack's on-disk cache is never garbage-collected: it can grow `.next` to several GB on this shared
-        // machine and slowed builds down. Both `next dev` and `next build` start from scratch.
+        // Turbopack's on-disk cache is never garbage-collected: it can grow `.next` to several GB and slow
+        // builds down. Both `next dev` and `next build` start from scratch.
         turbopackFileSystemCacheForDev: false,
         turbopackFileSystemCacheForBuild: false,
     },
