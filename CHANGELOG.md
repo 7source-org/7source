@@ -1,0 +1,15 @@
+# Changelog
+
+The first version of the site will be 0.1.0.
+
+## Unreleased
+
+### Added
+
+- Home, About and Privacy pages, and a page for missing addresses, in Brazilian Portuguese, English and Latin American
+  Spanish, each language with its own addresses.
+- A menu with the tools, About and the contact, and a footer that says who 7Source is.
+- Light and dark themes that follow the device until the visitor chooses one.
+- A choice on Privacy that turns off the measurement of visits and performance.
+- Search metadata, sitemap and a sharing image in every language.
+- Redirects from `/materiais`, `/materiais/advenia`, `/como-contribuir` and their translations.

@@ -11,6 +11,8 @@ paths:
   and voice are the spec for `src/app/theme.css`, `src/app/fonts.ts`, `src/components/logo.tsx` and every screen.
 - Only semantic theme tokens (`bg-background`, `text-ink-muted`, `bg-accent-soft`, `border`...) — fixed colors
   (`bg-blue-500`, `text-white`, `bg-[#fff]`) are a lint error. On `surface-deep`, text is `ink-on-deep`.
+- Shared layout in `src/app/globals.css`: `wrap` (the page column), `section-space`, `lead`; `h1` to `h3` are already styled.
+  A navy section uses `on-deep` (`docs/product/README.md`). A button-like link adds `actionLink`.
 - No hardcoded text in JSX (lint `react/jsx-no-literals`): `useTranslations` / `getTranslations` (`i18n.md`).
 - shadcn on **Base UI**: compose with `render` (not `asChild`); a link that looks like a button is
   `<Link className={buttonVariants({ variant })}>` (lint forbids `<Button render={<Link />}>`). Missing a component:

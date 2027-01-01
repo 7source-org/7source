@@ -72,9 +72,12 @@ All scripts live in `package.json`. Non-obvious local conventions:
 
 ```text
 src/app/          fonts, globals.css, theme.css (design system tokens), favicons; pages and layout in [locale]/
-src/components/   components; ui/ holds what shadcn generates
-src/i18n/         languages, their addresses and navigation; texts in messages/
-src/lib/          utils
+src/components/   components; home/ has one file per section of the home page, ui/ holds what shadcn generates
+src/i18n/         languages, their addresses and navigation
+src/lib/          site facts (contact, registration) and utils
+src/proxy.ts      language routing; skips every file type in public/
+messages/         the texts of every page, one file per language, one namespace per page or section
+next.config.ts    security headers and redirects of addresses that left the site
 src/fonts/        Manrope, from the brand kit
 public/           logos (brand/) and web manifest icons
 tests/e2e/        Playwright specs and setup
@@ -107,7 +110,7 @@ Local markdown under `.scratch/`. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
-Single-context: `GLOSSARY.md` and `docs/adr/` at the root, created when the first term or decision resolves. See
+Single-context: `GLOSSARY.md` and `docs/adr/` at the root, the latter created with the first decision. See
 `docs/agents/domain.md`.
 
 <!-- BEGIN:nextjs-agent-rules -->
