@@ -26,6 +26,20 @@ const securityHeaders = [
     { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
+// Addresses that left the site. They apply before language routing, so each one keeps the visitor's language.
+const redirects = [
+    { source: "/materiais/advenia", destination: "https://advenia.7source.org/pt", permanent: true },
+    { source: "/en/materials/advenia", destination: "https://advenia.7source.org/en", permanent: true },
+    { source: "/es/materiales/advenia", destination: "https://advenia.7source.org/es", permanent: true },
+    // Temporary: a page that lists the tools may return
+    { source: "/materiais", destination: "/", permanent: false },
+    { source: "/en/materials", destination: "/en", permanent: false },
+    { source: "/es/materiales", destination: "/es", permanent: false },
+    { source: "/como-contribuir", destination: "/sobre#contact", permanent: true },
+    { source: "/en/contribute", destination: "/en/about#contact", permanent: true },
+    { source: "/es/como-contribuir", destination: "/es/acerca-de#contact", permanent: true },
+];
+
 const nextConfig: NextConfig = {
     poweredByHeader: false,
     // `next build` checks the site's types only: a test still red never blocks a production build (`npm run typecheck`
@@ -40,6 +54,9 @@ const nextConfig: NextConfig = {
         // machine and slowed builds down. Both `next dev` and `next build` start from scratch.
         turbopackFileSystemCacheForDev: false,
         turbopackFileSystemCacheForBuild: false,
+    },
+    async redirects() {
+        return redirects;
     },
     async headers() {
         const headers =
