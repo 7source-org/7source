@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { languages } from "../setup/pages";
 import { expect, test } from "../setup/test";
 
 const tree = (page: Page) => page.getByRole("img", { name: "Uma semente feita de pixels brota e vira uma árvore." });
@@ -99,4 +100,91 @@ test.describe("without JavaScript", () => {
         expect(space?.height).toBeGreaterThan(300);
         expect(space?.height).toBeCloseTo(space?.width ?? 0);
     });
+
+    test("the schedule is complete", async ({ page }) => {
+        await page.goto("/");
+        const board = page.getByRole("figure", { name: "Exemplo de escala no Advenia" });
+        await expect(board).toContainText("5 de 5 confirmados");
+        await expect(board).toContainText("Tiago Nunes");
+        await expect(board).toContainText("Escala pronta. Todos já foram avisados.");
+        await expect(board).not.toContainText("Lucas Ferreira");
+    });
+});
+
+const schedules = [
+    ["/", "https://advenia.7source.org/pt"],
+    ["/en", "https://advenia.7source.org/en"],
+    ["/es", "https://advenia.7source.org/es"],
+];
+
+for (const [index, [address, site]] of schedules.entries()) {
+    const [, locale, { Advenia, Motion }] = languages[index];
+    const { schedule, status, steps, team } = Advenia.after;
+    const count = (number: number) => status.count.replace("{number}", String(number));
+
+    test(`the schedule in ${locale} recovers from an absence, and nothing around it moves`, async ({ page }) => {
+        test.slow();
+        await page.clock.install();
+        await page.goto(address);
+        const board = page.getByRole("figure", { name: schedule });
+        const sound = board.getByRole("listitem").filter({ hasText: team.sound.role });
+        const heights = async () => {
+            const parts = [board, ...(await board.getByRole("listitem").all())];
+            return Promise.all(parts.map(async (part) => (await part.boundingBox())?.height));
+        };
+
+        for (const width of [1280, 1024, 768, 390, 320]) {
+            await page.setViewportSize({ width, height: 900 });
+            await page.getByRole("button", { name: Motion.pause }).click();
+            await board.scrollIntoViewIfNeeded();
+            await expect(board).toContainText(steps.ready);
+            const finished = await heights();
+            await page.getByRole("button", { name: Motion.play }).press("Enter");
+            await board.scrollIntoViewIfNeeded();
+            await expect(board).toContainText(steps.published);
+            await expect(board).toContainText(count(0));
+            expect(await heights(), `published at ${width}px`).toEqual(finished);
+            await page.clock.runFor(4700);
+            await expect(board).toContainText(steps.replacement);
+            await expect(board).toContainText(count(4));
+            await expect(sound).toContainText(team.sound.person);
+            await expect(sound).toContainText(status.declined);
+            expect(await heights(), `replacement at ${width}px`).toEqual(finished);
+            await page.clock.runFor(2600);
+            await expect(board).toContainText(steps.accepted);
+            await expect(board).toContainText(count(5));
+            await expect(sound).toContainText(team.sound.substitute);
+            expect(await heights(), `accepted at ${width}px`).toEqual(finished);
+        }
+    });
+
+    test(`Advenia's site opens in ${locale}`, async ({ page }) => {
+        await page.goto(address);
+        await expect(page.getByRole("link", { name: Advenia.visit })).toHaveAttribute("href", site);
+    });
+}
+
+test("the opening leads to Advenia below the header", async ({ page }) => {
+    for (const width of [1280, 390]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto("/");
+        await page.getByRole("main").getByRole("link", { name: "Conheça o Advenia" }).click();
+        const heading = page.getByRole("heading", { name: "Chega o sábado, e falta alguém no som" });
+        await expect(heading).toBeInViewport({ ratio: 1 });
+        const header = await page.getByRole("banner").boundingBox();
+        expect((await heading.boundingBox())?.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+    }
+});
+
+test("reduced motion shows the finished schedule", async ({ page }) => {
+    await page.clock.install();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(play(page)).toBeVisible();
+    const board = page.getByRole("figure", { name: "Exemplo de escala no Advenia" });
+    await board.scrollIntoViewIfNeeded();
+    await expect(board).toBeInViewport();
+    await page.clock.runFor(5000);
+    await expect(board).toContainText("Escala pronta. Todos já foram avisados.");
+    await expect(board).toContainText("5 de 5 confirmados");
 });

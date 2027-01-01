@@ -10,6 +10,8 @@ The first version of the site will be 0.1.0.
   Spanish, each language with its own addresses.
 - A drawing of pixels that grows from a seed into a tree at the top of Home, with a button that pauses every animation of the
   page. Under reduced motion it starts finished and still.
+- Advenia on Home: a Friday conversation beside a schedule that recovers from an absence, with a link to Advenia's site in
+  the visitor's language.
 - A menu with the tools, About and the contact, and a footer that says who 7Source is.
 - Light and dark themes that follow the device until the visitor chooses one.
 - A choice on Privacy that turns off the measurement of visits and performance.
