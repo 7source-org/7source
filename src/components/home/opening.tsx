@@ -1,8 +1,7 @@
 import { useTranslations } from "next-intl";
-import { actionLink } from "@/components/action-link";
+import { actionLink } from "@/components/link-styles";
 import { PauseButton } from "@/components/motion/pause-button";
 import { PixelDrawing } from "@/components/pixels/pixel-drawing";
-import { buttonVariants } from "@/components/ui/button";
 
 export function Opening() {
     const t = useTranslations("Home");
@@ -12,10 +11,10 @@ export function Opening() {
                 <h1>{t("heading")}</h1>
                 <p className="lead mt-6.5 mb-8.5">{t("intro")}</p>
                 <div className="flex flex-wrap gap-3">
-                    <a href="#advenia" className={buttonVariants({ className: actionLink + " hover:bg-primary-hover" })}>
+                    <a href="#advenia" className={actionLink()}>
                         {t("meetAdvenia")}
                     </a>
-                    <a href="#free" className={buttonVariants({ variant: "outline", className: actionLink })}>
+                    <a href="#free" className={actionLink("outline")}>
                         {t("whyFree")}
                     </a>
                 </div>

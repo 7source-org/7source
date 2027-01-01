@@ -37,7 +37,7 @@ export function Footer() {
                     </nav>
                     <div>
                         <p className="text-sm leading-[1.6] text-ink-on-deep-muted">{t("write")}</p>
-                        <ContactEmail />
+                        <ContactEmail className="text-inherit" />
                     </div>
                 </div>
                 <p className="mt-9 text-sm text-ink-on-deep-muted">{t("registration", registration)}</p>

@@ -1,7 +1,6 @@
 import { NextIntlClientProvider, useLocale, useMessages, useTranslations } from "next-intl";
-import Image from "next/image";
-import { actionLink } from "@/components/action-link";
-import { buttonVariants } from "@/components/ui/button";
+import { actionLink } from "@/components/link-styles";
+import { ThemeLogo } from "@/components/logo";
 import type { Locale } from "@/i18n/config";
 import { ScheduleBoard } from "./schedule-board";
 
@@ -11,8 +10,6 @@ const addresses: Record<Locale, string> = {
     "es-419": "https://advenia.7source.org/es",
 };
 
-const LOGO = { width: 1007, height: 256 };
-
 export function Advenia() {
     const t = useTranslations("Advenia");
     const locale = useLocale();
@@ -20,10 +17,14 @@ export function Advenia() {
     return (
         <section id="advenia" className="section-space bg-surface-subtle">
             <div className="wrap">
-                <span role="img" aria-label={t("logo")} className="block h-9.5">
-                    <Image src="/brand/advenia-horizontal-color.svg" alt="" {...LOGO} className="h-full w-auto dark:hidden" />
-                    <Image src="/brand/advenia-horizontal-white.svg" alt="" {...LOGO} className="hidden h-full w-auto dark:block" />
-                </span>
+                <ThemeLogo
+                    label={t("logo")}
+                    file="advenia-horizontal-color"
+                    darkFile="advenia-horizontal-white"
+                    width={1007}
+                    height={256}
+                    className="block h-9.5"
+                />
                 <h2 className="mt-5.5 mb-10">{t("heading")}</h2>
                 <div className="grid gap-[clamp(2rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
                     <div>
@@ -41,7 +42,7 @@ export function Advenia() {
                 </div>
                 <div className="mt-12 mb-4.5 flex flex-col items-start justify-between gap-8 border-t pt-7 lg:flex-row lg:items-center">
                     <p className="max-w-[38em]">{t("next")}</p>
-                    <a href={addresses[locale]} className={buttonVariants({ className: actionLink + " hover:bg-primary-hover" })}>
+                    <a href={addresses[locale]} className={actionLink()}>
                         {t("visit")}
                     </a>
                 </div>

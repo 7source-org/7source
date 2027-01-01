@@ -34,14 +34,14 @@ export function Magazine({ size, pages, found, label }: Props) {
         <>
             <div
                 ref={ref}
-                className="relative mx-auto max-w-117.5 rounded-sm shadow-[var(--shadow-lg),8px_8px_0_-2px_var(--paper-edge),9px_9px_0_-2px_var(--paper-line)] perspective-[2200px]"
+                className="relative mx-auto max-w-117.5 rounded-sm shadow-paper perspective-[2200px]"
                 style={{ aspectRatio: `${size.width} / ${size.height}` }}>
                 {pages.map(({ src, alt }, index) => (
                     <div
                         key={src}
                         aria-hidden={index !== open}
                         className={cn(
-                            "absolute inset-0 origin-left overflow-hidden rounded-sm border border-(--paper-edge) bg-brand-white [transition:transform_.9s_cubic-bezier(.4,0,.2,1),opacity_.25s_.6s]",
+                            "absolute inset-0 origin-left overflow-hidden rounded-sm border border-paper-edge bg-brand-white [transition:transform_.9s_cubic-bezier(.4,0,.2,1),opacity_.25s_.6s]",
                             index < open && "pointer-events-none transform-[rotateY(-105deg)] opacity-0",
                         )}
                         style={{ zIndex: pages.length - index }}>
@@ -55,7 +55,7 @@ export function Magazine({ size, pages, found, label }: Props) {
                                         rx={box.height / 2}
                                         strokeWidth={3.5}
                                         className={cn(
-                                            "fill-(--px15)/15 stroke-(--px15) transition-opacity duration-500",
+                                            "fill-px15/15 stroke-px15 transition-opacity duration-500",
                                             word >= circled && "opacity-0",
                                         )}
                                     />

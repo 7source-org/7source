@@ -1,7 +1,28 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-const SIZE = { width: 1229, height: 256 };
+type ThemeLogoProps = {
+    /** The name people hear. */
+    label: string;
+    /** File of `public/brand/` without its extension. */
+    file: string;
+    /** The version of the file for the dark theme. Without it, `file` is in both. */
+    darkFile?: string;
+    width: number;
+    height: number;
+    className?: string;
+};
+
+/** A logo in the version drawn for the current theme. Size it by height (`h-8`). */
+export function ThemeLogo({ label, file, darkFile, width, height, className }: ThemeLogoProps) {
+    const size = { width, height };
+    return (
+        <span role="img" aria-label={label} className={className}>
+            <Image {...size} alt="" src={`/brand/${file}.svg`} className={cn("h-full w-auto", darkFile && "dark:hidden")} />
+            {darkFile && <Image {...size} alt="" src={`/brand/${darkFile}.svg`} className="hidden h-full w-auto dark:block" />}
+        </span>
+    );
+}
 
 type Props = {
     className?: string;
@@ -9,18 +30,16 @@ type Props = {
     onDeep?: boolean;
 };
 
-/** The 7Source wordmark of the brand kit, in the version drawn for the current theme. Size it by height (`h-8`). */
+/** The 7Source wordmark of the brand kit. Size it by height (`h-8`). */
 export function Logo({ className, onDeep = false }: Props) {
     return (
-        <span role="img" aria-label="7Source" className={cn("inline-block h-8", className)}>
-            {onDeep ? (
-                <Image src="/brand/7source-horizontal-white.svg" alt="" {...SIZE} className="h-full w-auto" />
-            ) : (
-                <>
-                    <Image src="/brand/7source-horizontal-color.svg" alt="" {...SIZE} className="h-full w-auto dark:hidden" />
-                    <Image src="/brand/7source-horizontal-dark.svg" alt="" {...SIZE} className="hidden h-full w-auto dark:block" />
-                </>
-            )}
-        </span>
+        <ThemeLogo
+            label="7Source"
+            file={onDeep ? "7source-horizontal-white" : "7source-horizontal-color"}
+            darkFile={onDeep ? undefined : "7source-horizontal-dark"}
+            width={1229}
+            height={256}
+            className={cn("inline-block h-8", className)}
+        />
     );
 }

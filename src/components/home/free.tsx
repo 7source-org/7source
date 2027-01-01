@@ -1,5 +1,7 @@
 import { ChurchIcon, CodeIcon, ServerIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { IconTile } from "@/components/icon-tile";
+import { textLink } from "@/components/link-styles";
 import { PixelDrawing } from "@/components/pixels/pixel-drawing";
 import { Link } from "@/i18n/navigation";
 
@@ -8,8 +10,6 @@ const REASONS = [
     ["publicCode", CodeIcon],
     ["independent", ServerIcon],
 ] as const;
-
-const link = "text-link underline underline-offset-3 hover:decoration-2";
 
 export function Free() {
     const t = useTranslations("Free");
@@ -32,16 +32,14 @@ export function Free() {
                     </div>
                 </div>
                 <ul className="mt-14 mb-5 grid gap-5 lg:grid-cols-3">
-                    {REASONS.map(([reason, Icon]) => (
+                    {REASONS.map(([reason, icon]) => (
                         <li key={reason} className="rounded-[1.375rem] bg-surface-raised p-6 sm:p-7.5">
-                            <span className="grid size-13 place-items-center rounded-[0.875rem] bg-primary text-on-primary">
-                                <Icon aria-hidden className="size-5.5" />
-                            </span>
+                            <IconTile icon={icon} />
                             <h3 className="mt-5 mb-2 text-[1.4375rem]">{t(`${reason}.title`)}</h3>
                             <p className="leading-[1.55] text-ink-muted">
                                 {t.rich(`${reason}.body`, {
                                     link: (chunks) => (
-                                        <a href="https://github.com/7source-org" className={link}>
+                                        <a href="https://github.com/7source-org" className={textLink}>
                                             {chunks}
                                         </a>
                                     ),
@@ -54,7 +52,7 @@ export function Free() {
                     <strong className="font-bold">{t("ministry.title")}</strong>{" "}
                     {t.rich("ministry.body", {
                         link: (chunks) => (
-                            <Link href="/about" className={link}>
+                            <Link href="/about" className={textLink}>
                                 {chunks}
                             </Link>
                         ),

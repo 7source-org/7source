@@ -1,6 +1,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ContactEmail } from "@/components/contact-email";
+import { textLink } from "@/components/link-styles";
 import { PageData } from "@/components/json-ld";
 import { MeasurementLabel, MeasurementSwitch } from "@/components/measurement";
 import { pageMetadata } from "@/i18n/metadata";
@@ -60,9 +61,7 @@ export default function PrivacyPage() {
                     <Section id="processor">
                         <p>{t("processor.body")}</p>
                         <p className="mt-3.5">
-                            <a
-                                href="https://vercel.com/legal/privacy-notice"
-                                className="text-link underline underline-offset-3 hover:decoration-2">
+                            <a href="https://vercel.com/legal/privacy-notice" className={textLink}>
                                 {t("processor.notice")}
                             </a>
                         </p>
@@ -73,7 +72,7 @@ export default function PrivacyPage() {
                     <Section id="rights">
                         <p>{t("rights.body")}</p>
                         <p className="mt-3.5 text-[clamp(1.3125rem,2vw,1.6875rem)] font-bold tracking-[-0.02em]">
-                            <ContactEmail className="text-link" />
+                            <ContactEmail />
                         </p>
                         <p className="mt-3.5">{t("rights.authority")}</p>
                     </Section>

@@ -18,9 +18,20 @@ export const LETTERS = { left: 97, top: 275, size: 42 };
 export const gridLetters = (word: string) =>
     [...word].map((letter) => (letter === "Ñ" ? letter : letter.normalize("NFD").replace(/\p{M}/gu, ""))).join("");
 
-/** The words circled in the picture of the word search: those written from left to right, from top to bottom. */
-export const foundWords = (locale: Locale) =>
-    PUZZLES[locale].wordSearch.places.filter(({ direction }) => direction === "across").sort((a, b) => a.row - b.row);
+/** Space between a circle and the edges of the squares of its word. */
+const MARGIN = 3;
+
+/** The circles on the page of the word search: around the words written from left to right, from top to bottom. */
+export const foundCircles = (locale: Locale) =>
+    PUZZLES[locale].wordSearch.places
+        .filter(({ direction }) => direction === "across")
+        .sort((a, b) => a.row - b.row)
+        .map(({ word, row, column }) => ({
+            x: LETTERS.left + column * LETTERS.size + MARGIN,
+            y: LETTERS.top + row * LETTERS.size + MARGIN,
+            width: word.length * LETTERS.size - 2 * MARGIN,
+            height: LETTERS.size - 2 * MARGIN,
+        }));
 
 /** The puzzles of the magazine. scripts/magazine draws its pages from them: draw them again after a change here. */
 export const PUZZLES: Record<Locale, Puzzles> = {

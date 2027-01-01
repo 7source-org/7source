@@ -230,6 +230,8 @@
     --color-on-primary: var(--on-primary);
     --color-accent-soft: var(--accent-soft);
     --color-accent-ink: var(--accent-ink);
+    --color-paper-edge: var(--paper-edge);
+    --color-px15: var(--px15);
     --color-link: var(--link);
     --color-link-on-deep: var(--link-on-deep);
     --color-focus: var(--focus);
@@ -249,4 +251,6 @@
     --shadow-sm: var(--shadow-sm);
     --shadow-md: var(--shadow-md);
     --shadow-lg: var(--shadow-lg);
+    /* The page of a magazine, with the edges of the ones below it. */
+    --shadow-paper: var(--shadow-lg), 8px 8px 0 -2px var(--paper-edge), 9px 9px 0 -2px var(--paper-line);
 }

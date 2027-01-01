@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { locales } from "@/i18n/config";
-import { foundWords, gridLetters, PUZZLES } from "./puzzles";
+import { foundCircles, gridLetters, LETTERS, PUZZLES } from "./puzzles";
 
 type Place = (typeof PUZZLES)["en"]["wordSearch"]["places"][number];
 
@@ -79,7 +79,14 @@ describe.each(locales)("the magazine in %s", (locale) => {
         expect(places.filter(({ word }) => times(word) !== 1)).toEqual([]);
     });
 
-    it("circles four words of the word search", () => {
-        expect(foundWords(locale)).toHaveLength(4);
+    it("circles the four words written from left to right, from top to bottom", () => {
+        const found = foundCircles(locale).map(({ x, y, width }) => {
+            const column = Math.floor((x - LETTERS.left) / LETTERS.size);
+            const text = wordSearch.grid[Math.floor((y - LETTERS.top) / LETTERS.size)];
+            return text.slice(column, column + Math.ceil(width / LETTERS.size));
+        });
+        const across = wordSearch.places.filter(({ direction }) => direction === "across").sort((a, b) => a.row - b.row);
+        expect(found).toEqual(across.map(({ word }) => gridLetters(word)));
+        expect(found).toHaveLength(4);
     });
 });

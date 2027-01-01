@@ -105,7 +105,7 @@ function Contact() {
                 {t("heading")}
             </h2>
             <p className="text-[clamp(1.3125rem,2vw,1.6875rem)] font-bold tracking-[-0.02em]">
-                <ContactEmail className="text-link" />
+                <ContactEmail />
             </p>
             <p className="mt-4">{t("reply")}</p>
             <h3 className="mt-7 mb-2">{t("errorTitle")}</h3>

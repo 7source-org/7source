@@ -12,7 +12,8 @@ paths:
 - Only semantic theme tokens (`bg-background`, `text-ink-muted`, `bg-accent-soft`, `border`...) — fixed colors
   (`bg-blue-500`, `text-white`, `bg-[#fff]`) are a lint error. On `surface-deep`, text is `ink-on-deep`.
 - Shared layout in `src/app/globals.css`: `wrap` (the page column), `section-space`, `lead`; `h1` to `h3` are already styled.
-  A navy section uses `on-deep` (`docs/product/README.md`). A button-like link adds `actionLink`.
+  A navy section uses `on-deep` (`docs/product/README.md`). A button-like link takes `actionLink()`
+  and a link inside a text `textLink` (`src/components/link-styles.ts`).
 - No hardcoded text in JSX (lint `react/jsx-no-literals`): `useTranslations` / `getTranslations` (`i18n.md`).
 - shadcn on **Base UI**: compose with `render` (not `asChild`); a link that looks like a button is
   `<Link className={buttonVariants({ variant })}>` (lint forbids `<Button render={<Link />}>`). Missing a component:
