@@ -31,7 +31,7 @@ const redirects = [
     { source: "/materiais/advenia", destination: "https://advenia.7source.org/pt", permanent: true },
     { source: "/en/materials/advenia", destination: "https://advenia.7source.org/en", permanent: true },
     { source: "/es/materiales/advenia", destination: "https://advenia.7source.org/es", permanent: true },
-    // Temporary: a page that lists the tools may return
+    // Temporary, because browsers keep a permanent redirect
     { source: "/materiais", destination: "/", permanent: false },
     { source: "/en/materials", destination: "/en", permanent: false },
     { source: "/es/materiales", destination: "/es", permanent: false },

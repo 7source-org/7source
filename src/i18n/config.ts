@@ -1,5 +1,4 @@
-// Supported languages. To add one: create messages/<locale>.json (same keys as en.json)
-// and add it here with its display name.
+// Supported languages. What else each one needs is in .claude/rules/i18n.md.
 export const locales = ["en", "pt-BR", "es-419"] as const;
 
 export type Locale = (typeof locales)[number];

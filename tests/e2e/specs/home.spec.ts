@@ -194,7 +194,7 @@ test("the opening leads to why it is free, and from there to About and the publi
 for (const [index, [address]] of schedules.entries()) {
     const [, locale, { Team }] = languages[index];
 
-    test(`the team in ${locale} fits every screen, with photographs no larger than they were approved`, async ({ page }) => {
+    test(`the team in ${locale} fits every screen, with photographs no larger than half of their files`, async ({ page }) => {
         await page.goto(address);
         for (const width of [1440, 768, 639, 320]) {
             await page.setViewportSize({ width, height: 900 });
