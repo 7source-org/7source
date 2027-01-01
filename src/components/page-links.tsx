@@ -10,7 +10,9 @@ const pages = [
 ] as const;
 
 /** Next.js scrolls to a section only when the address changes: a link to the section already in the address scrolls here. */
-function scrollToCurrentSection({ currentTarget }: React.MouseEvent<HTMLAnchorElement>) {
+function scrollToCurrentSection({ currentTarget, ctrlKey, metaKey, shiftKey, altKey }: React.MouseEvent<HTMLAnchorElement>) {
+    // The browser opens these in another tab or window, or saves them.
+    if (ctrlKey || metaKey || shiftKey || altKey) return;
     if (currentTarget.href === location.href) document.getElementById(currentTarget.hash.slice(1))?.scrollIntoView();
 }
 
