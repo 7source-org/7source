@@ -68,6 +68,9 @@ export function useSteps(ref: RefObject<Element | null>, clock: Clock | null) {
     const playing = usePlaying(ref, clock !== null);
     const [step, setStep] = useState<number | null>(null);
 
+    // Playing again must not show the step it had when it was paused.
+    if ((paused || !clock) && step !== null) setStep(null);
+
     useEffect(() => {
         if (!clock || !playing) return;
         let timers: number[] = [];
@@ -79,5 +82,5 @@ export function useSteps(ref: RefObject<Element | null>, clock: Clock | null) {
         return () => timers.forEach((timer) => window.clearTimeout(timer));
     }, [clock, playing]);
 
-    return paused || !clock ? null : step;
+    return step;
 }

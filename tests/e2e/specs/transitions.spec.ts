@@ -32,14 +32,15 @@ test("a page fades into the next one, which opens at its top", async ({ page }) 
     expect(await page.evaluate(() => scrollY)).toBe(0);
 });
 
-for (const mode of ["reduced motion", "no browser support"]) {
+for (const mode of ["reduced motion", "paused animations", "no browser support"]) {
     test(`navigation works without animation with ${mode}`, async ({ page }) => {
         if (mode === "reduced motion") await page.emulateMedia({ reducedMotion: "reduce" });
-        else
+        if (mode === "no browser support")
             await page.addInitScript(() => {
                 Reflect.deleteProperty(Document.prototype, "startViewTransition");
             });
         await page.goto("/");
+        if (mode === "paused animations") await page.getByRole("button", { name: "Pausar animações" }).click();
         const events = await observeTransitions(page);
         await openAbout(page);
         await expect(page.getByRole("heading", { level: 1 })).toHaveText("Da igreja, para a igreja");

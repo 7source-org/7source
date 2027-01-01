@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import messages from "../../../messages/en.json";
 import { MotionProvider, useSteps } from "./motion";
@@ -13,6 +13,17 @@ function Scene() {
     return <p ref={ref}>{useSteps(ref, clock) ?? "finished"}</p>;
 }
 
+/** Two pages with a scene each, under the same provider. */
+function Pages() {
+    const [page, setPage] = useState(1);
+    return (
+        <>
+            <Scene key={page} />
+            <button aria-label="Next page" onClick={() => setPage(page + 1)} />
+        </>
+    );
+}
+
 let show: (visible: boolean) => void;
 
 function renderScene({ reducedMotion = false } = {}) {
@@ -20,7 +31,7 @@ function renderScene({ reducedMotion = false } = {}) {
     render(
         <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
             <MotionProvider>
-                <Scene />
+                <Pages />
                 <PauseButton />
             </MotionProvider>
         </NextIntlClientProvider>,
@@ -80,6 +91,22 @@ it("shows the finished state when paused and plays from the start after that", (
     wait(5000);
     expect(step()).toBe("finished");
     press("Play animations");
+    expect(step()).toBe("finished");
+    wait(0);
+    expect(step()).toBe("0");
+});
+
+it("stays paused on the next page and plays from the start there", () => {
+    renderScene();
+    show(true);
+    wait(1000);
+    press("Pause animations");
+    press("Next page");
+    show(true);
+    wait(5000);
+    expect(step()).toBe("finished");
+    press("Play animations");
+    expect(step()).toBe("finished");
     wait(0);
     expect(step()).toBe("0");
 });
