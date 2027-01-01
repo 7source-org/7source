@@ -72,15 +72,16 @@ All scripts live in `package.json`. Non-obvious local conventions:
 
 ```text
 src/app/          fonts, globals.css, theme.css (design system tokens), favicons; pages and layout in [locale]/
-src/components/   components; home/ has one file per section of the home page, pixels/ the drawings, motion/ what
-                  pauses and times the animations, ui/ holds what shadcn generates
+src/components/   components; home/ has one file per section of the home page, pixels/ the drawings, magazine/ the
+                  example magazine and its puzzles, motion/ what pauses and times the animations, ui/ holds what shadcn generates
 src/i18n/         languages, their addresses and navigation
 src/lib/          site facts (contact, registration) and utils
 src/proxy.ts      language routing; skips every file type in public/
 messages/         the texts of every page, one file per language, one namespace per page or section
 next.config.ts    security headers and redirects of addresses that left the site
 src/fonts/        Manrope, from the brand kit
-public/           logos (brand/) and web manifest icons
+public/           logos (brand/), pages of the example magazine and web manifest icons
+scripts/          e2e against a production build; magazine/ draws the pages of the example magazine again
 tests/e2e/        Playwright specs and setup
 ```
 

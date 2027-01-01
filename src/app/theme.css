@@ -142,6 +142,9 @@
     --px14: #ffb938;
     --px15: #e9503a;
     --px16: #3b241a;
+    /* Edges of the pages of the magazine, paper in both themes. */
+    --paper-edge: #dfe5f0;
+    --paper-line: #b9c3d6;
 }
 
 @media (min-width: 64rem) {

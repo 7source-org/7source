@@ -12,6 +12,8 @@ The first version of the site will be 0.1.0.
   page. Under reduced motion it starts finished and still.
 - Advenia on Home: a Friday conversation beside a schedule that recovers from an absence, with a link to Advenia's site in
   the visitor's language.
+- The PuzzleShaper section of Home: how a church can raise funds with puzzle magazines, beside an example magazine in each
+  language that turns its pages and circles words.
 - A menu with the tools, About and the contact, and a footer that says who 7Source is.
 - Light and dark themes that follow the device until the visitor chooses one.
 - A choice on Privacy that turns off the measurement of visits and performance.

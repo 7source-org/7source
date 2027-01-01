@@ -22,7 +22,9 @@ anchors are the same in the three languages.
 - The church's official emblem is never used, and nothing suggests an official link to its administration.
 - 7Source does not receive tithe or pledges. Only the footer says so.
 - Nothing mentions funding, pay, jobs or spare time, and 7Source does not ask for help.
-- People and schedules in the Advenia example are fictional, and the page says so.
+- People and schedules in the Advenia example are fictional, and the page says so. So is the church of the PuzzleShaper
+  magazine, drawn for the site and not made by PuzzleShaper. Its puzzles are in `src/components/magazine/puzzles.ts`.
+- PuzzleShaper is always shown as in development, with no link, date or waiting list.
 - The name is always written **7Source**; the brand has no slogan.
 - The date on Privacy, in `SiteFacts` of each `messages/*.json`, is the day the current text was published.
 
