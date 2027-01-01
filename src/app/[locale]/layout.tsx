@@ -22,7 +22,13 @@ export async function generateMetadata(): Promise<Metadata> {
     };
 }
 
-export const viewport: Viewport = { themeColor: "#0044F5" };
+/** `--background` of theme.css in each theme. */
+export const viewport: Viewport = {
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+        { media: "(prefers-color-scheme: dark)", color: "#0a0f1a" },
+    ],
+};
 
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }));

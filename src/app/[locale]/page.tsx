@@ -15,11 +15,11 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-    const [locale, t, footer] = await Promise.all([getLocale(), getTranslations("Home"), getTranslations("Footer")]);
+    const [locale, t] = await Promise.all([getLocale(), getTranslations("Home")]);
     const url = siteOrigin + getPathname({ locale, href: "/" });
     return (
         <>
-            <JsonLd data={{ "@type": "Organization", name: "7Source", description: footer("ministry"), url }} />
+            <JsonLd data={{ "@type": "Organization", name: "7Source", description: t("intro"), url }} />
             <JsonLd data={{ "@type": "WebSite", name: "7Source", description: t("description"), url, inLanguage: locale }} />
             <Opening />
             <Advenia />

@@ -102,6 +102,7 @@ for (const [key, paths, types] of routes) {
             const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
             const data = scripts.map((value) => JSON.parse(value));
             expect(data.map((item) => item["@type"])).toEqual(types);
+            expect(scripts.join("")).not.toContain(messages.Footer.ministry);
             for (const item of data) {
                 expect(item["@context"]).toBe("https://schema.org");
                 expect(new URL(item.url).href).toBe(new URL(canonical).href);
