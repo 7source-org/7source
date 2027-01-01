@@ -11,7 +11,7 @@ paths:
 - E2E (Playwright) in `tests/e2e/specs/`, pt-BR browser (`i18n.spec.ts` covers the other languages), UTC:
     - Import `test` from `../setup/test` so CSP console violations fail the test. Only `csp.spec.ts` deliberately triggers them.
     - new pages go into the list of `accessibility.spec.ts` (axe, WCAG 2.2 AA); every scan goes through
-      `expectAccessible(page, { label, colorSchemes })` (`tests/e2e/setup/axe.ts`), which waits for animations to settle
+      `expectAccessible(page, label)` (`tests/e2e/setup/axe.ts`), which waits for animations to settle
       and lists the failing elements;
     - **Locators**, in this order: (1) role, label or text; (2) the same, scoped to a region or list item; (3) when
       neither reaches it, add the semantics the screen is missing; (4) `data-testid` only for what has no useful

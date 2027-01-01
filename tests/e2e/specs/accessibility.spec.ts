@@ -8,11 +8,11 @@ async function expectAccessiblePage(page: Page, path: string, key: string) {
     expect(response?.status()).toBe(key === "NotFound" ? 404 : 200);
     const toggle = page.getByRole("switch");
     if (key === "Privacy") await expect(toggle).toBeChecked();
-    await expectAccessible(page, { label: path, colorSchemes: ["light", "dark"] });
+    await expectAccessible(page, path);
     if (key === "Privacy") {
         await toggle.press("Space");
         await expect(toggle).not.toBeChecked();
-        await expectAccessible(page, { label: "Measurement off", colorSchemes: ["light", "dark"] });
+        await expectAccessible(page, "Measurement off");
     }
 }
 
@@ -33,7 +33,7 @@ for (const [key, paths] of pages) {
             await expect(page.locator("html")).toHaveAttribute("lang", locale);
             await page.getByRole("button", { name: messages.Header.menu, exact: true }).click();
             await expect(page.getByRole("dialog")).toBeVisible();
-            await expectAccessible(page, { label: "Menu", colorSchemes: ["light", "dark"] });
+            await expectAccessible(page, "Menu");
         });
 
         test(`${path} reflows at 320px and with double-size text on phones`, async ({ page }) => {

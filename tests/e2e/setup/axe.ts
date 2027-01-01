@@ -4,40 +4,24 @@ import { expect, type Page } from "@playwright/test";
 /** WCAG 2.2 AA, the level every screen meets. */
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-type Options = {
-    /** Names the scan in the failure message, e.g. the screen or dialog being checked. */
-    label?: string;
-    /** Scans once per scheme, emulating it first; leave it out to scan the scheme the page already shows. */
-    colorSchemes?: readonly ("light" | "dark")[];
-    /** Scans only this CSS selector instead of the whole page. */
-    include?: string;
-};
-
 /**
- * Waits until the page is still, then expects no WCAG 2.2 AA violation. "Still" means no toast on screen, nothing
- * `aria-busy` and no running animation or transition: axe measures contrast and names mid-transition otherwise. A
- * failure lists each violation with the HTML of the elements it found, so the message alone shows what to fix.
+ * Waits until the page is still, then expects no WCAG 2.2 AA violation in the light and dark themes. "Still" means no
+ * running animation or transition: axe measures contrast mid-transition otherwise. A failure lists each violation with
+ * the HTML of the elements it found, so the message alone shows what to fix. `label` names the scan in it.
  */
-export async function expectAccessible(page: Page, { label, colorSchemes, include }: Options = {}) {
-    for (const colorScheme of colorSchemes ?? [undefined]) {
-        if (colorScheme) await page.emulateMedia({ colorScheme });
-        await expect(page.locator("[data-sonner-toast]"), "a toast is still on screen").toHaveCount(0, { timeout: 15_000 });
-        await expect(page.locator('[aria-busy="true"]'), "an element is still aria-busy").toHaveCount(0, { timeout: 15_000 });
-        // An endless one (the spinner of something in progress) never settles and hides nothing from the scan
-        await page.waitForFunction(() =>
-            document
-                .getAnimations()
-                .every(({ playState, effect }) => playState !== "running" || effect?.getTiming().iterations === Infinity),
-        );
+export async function expectAccessible(page: Page, label: string) {
+    for (const colorScheme of ["light", "dark"] as const) {
+        await page.emulateMedia({ colorScheme });
+        await page.waitForFunction(() => document.getAnimations().every(({ playState }) => playState !== "running"));
         // The navigation landmark check is tagged best-practice, outside the WCAG groups.
         const builder = new AxeBuilder({ page }).options({
             runOnly: { type: "tag", values: WCAG_TAGS },
             rules: { "landmark-unique": { enabled: true } },
         });
-        const { violations } = await (include ? builder.include(include) : builder).analyze();
+        const { violations } = await builder.analyze();
         expect(
             violations.map(({ id, impact, nodes }) => `${impact} ${id}: ${nodes.map((node) => node.html).join(" | ")}`),
-            [label, colorScheme].filter(Boolean).join(" ") || undefined,
+            `${label} ${colorScheme}`,
         ).toEqual([]);
     }
 }
